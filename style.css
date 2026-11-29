@@ -333,3 +333,9 @@ dialog::backdrop{background:var(--bg)}
   .lb__info{flex-direction:column;align-items:flex-start;gap:10px}
   .phones{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:16px}
 }
+
+/* Creatives: looping video over the still for animated pieces (hidden when motion is off) */
+.piece{position:relative}
+.piece__vid{position:absolute;left:0;top:0;width:100%;height:auto;display:block;pointer-events:none;transition:transform var(--t3) var(--out)}
+.motion-on .piece:hover .piece__vid,.motion-on .piece:focus-visible .piece__vid{transform:scale(1.05)}
+.motion-off .piece__vid{display:none}
