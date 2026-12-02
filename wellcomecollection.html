@@ -47,7 +47,10 @@
       <h1 class="h1" id="wc-h1" tabindex="-1">Wellcome Collection</h1>
       <div class="intro">
         <p class="lede">A mobile exhibition companion that brings exhibition content, the audio guide and spatial audio guidance into one app.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn--ghost" href="https://www.figma.com/proto/RmItWMq4FTnd4tLkeDegEd/U10-2?node-id=1-3&amp;starting-point-node-id=1%3A3&amp;locale=en" target="_blank" rel="noopener">View prototype <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr"> (opens in new tab)</span></a><a class="btn btn--ghost" href="https://cdn.prod.website-files.com/68f91c991c92a747eb5b3bc1/6992868191bc9a6616479402_21002125%20Unit%2010%20Process%20Book%20Final.pdf" target="_blank" rel="noopener">Process book <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr"> (PDF, opens in new tab)</span></a></div>
+        <div class="links">
+          <a class="btn" href="https://www.figma.com/proto/RmItWMq4FTnd4tLkeDegEd/U10-2?node-id=1-3&amp;starting-point-node-id=1%3A3" target="_blank" rel="noopener">View prototype<span class="sr"> (Figma, opens in new tab)</span></a>
+          <a class="btn btn--ghost" href="https://cdn.prod.website-files.com/68f91c991c92a747eb5b3bc1/6992868191bc9a6616479402_21002125%20Unit%2010%20Process%20Book%20Final.pdf" target="_blank" rel="noopener">Process book<span class="sr"> (PDF, opens in new tab)</span></a>
+        </div>
       </div>
     </div>
     <img class="shot" src="assets/img/wc-hero.jpg" width="1600" height="1067" style="width:100%" alt="Five phone screens of the Wellcome Collection companion app fanned out: the museum entrance, an exhibition list, a gallery page, a colour-coded floor map and visitor information.">
@@ -55,7 +58,7 @@
       <div><dt class="label">Role</dt><dd>Product designer, UI and UX designer, researcher</dd></div>
       <div><dt class="label">Timeline</dt><dd>April to May 2025</dd></div>
       <div><dt class="label">Team</dt><dd>Solo</dd></div>
-      <div><dt class="label">Tools</dt><dd>Figma</dd></div>
+      <div><dt class="label">Tools</dt><dd>Figma, Illustrator, Miro</dd></div>
     </dl>
   </div>
 
@@ -78,7 +81,8 @@
     <div class="two">
       <div><h3 class="h3" style="margin-bottom:14px">What the museum wanted</h3><ul class="list"><li>A more accessible and inclusive visit, with fewer barriers.</li><li>Clear, on-demand help for different access needs.</li><li>Accessible ways to experience exhibitions, like audio description.</li></ul></div>
       <div><h3 class="h3" style="margin-bottom:14px">The friction</h3><ul class="list"><li>Exhibition info lives mostly on the web.</li><li>The audio guide can mean borrowing a device or hunting for a page.</li><li>This hits blind and low-vision visitors hardest, right when they are moving.</li></ul></div>
-    </div></div>
+    </div>
+    <figure class="fig"><img class="shot" src="assets/img/wc-audit.jpg" data-full="assets/img/wc-audit-lg.jpg" width="1400" height="749" loading="lazy" style="width:100%" alt="Miro board in three parts: photos and notes from a field trip to the museum, an experience audit of the Wellcome Collection website, and a competitive analysis of other museum apps."><figcaption class="cap">Field observation, an experience audit of the museum website, and competitive analysis.</figcaption></figure></div>
   </div></section>
 
   <section class="cs-sec" id="research" aria-labelledby="h-research"><div class="wrap cs-grid">
@@ -95,7 +99,8 @@
       <li><span>01</span><div><b>Wireframes and sketches</b>Tested guided discovery on mobile, with an optional spatial audio tour.</div></li>
       <li><span>02</span><div><b>Audit, observation and feedback</b>Web-first content and a separate audio guide caused friction, so I moved to one app.</div></li>
       <li><span>03</span><div><b>Prototype v1 to v2</b>Usability tests in Figma refined navigation, content access and the guidance flow.</div></li>
-    </ol></div>
+    </ol>
+    <figure class="fig"><img class="shot" src="assets/img/wc-validate.jpg" data-full="assets/img/wc-validate-lg.jpg" width="1100" height="686" loading="lazy" style="width:100%" alt="Two boards: wireframes and ideation sketches of the app and the spatial audio tour, and the v1 and v2 high-fidelity mockups with testing notes."><figcaption class="cap">From wireframes and concept sketches to the v1 and v2 mockups.</figcaption></figure></div>
   </div></section>
 
   <div class="banner"><div class="wrap"><p class="banner__t">Guidance breaks down when it lives outside the main experience.</p></div></div>
@@ -105,30 +110,55 @@
     <div class="cs-body">
     <div>
       <div class="feature">
-        <div class="prose"><h3 class="h3">Gallery discovery</h3><p>What's on, exhibition summaries and locations in a native, scannable list.</p></div>
-        <div class="demo"><video class="phone" src="assets/img/wc-exhibition-list.mp4" poster="assets/img/wc-exhibition-list.jpg" width="230" height="498" muted loop playsinline preload="none" aria-label="Screen recording of browsing the exhibition list"></video><button type="button" class="chip" data-play aria-pressed="false">Play demo</button><p class="cap">Demo: scrolling the Galleries list of current and upcoming exhibitions.</p></div>
+        <div class="prose"><h3 class="h3">Gallery discovery</h3><p>Broad web content becomes a native, scannable list: what's on, exhibition summaries and where each one is.</p></div>
+        <div class="demo">
+          <div class="duo">
+            <div><video class="phone" src="assets/img/wc-start.mp4" poster="assets/img/wc-start.jpg" width="640" height="1384" muted loop playsinline preload="none" aria-label="Screen recording of opening the app and choosing a language"></video><button type="button" class="chip" data-play aria-pressed="false">Play demo</button></div>
+            <div><video class="phone" src="assets/img/wc-exhibition-list.mp4" poster="assets/img/wc-exhibition-list.jpg" width="640" height="1384" muted loop playsinline preload="none" aria-label="Screen recording of browsing the exhibition list"></video><button type="button" class="chip" data-play aria-pressed="false">Play demo</button></div>
+          </div>
+          <p class="cap">Demo: choosing a language on first launch, then scrolling current and upcoming exhibitions.</p>
+        </div>
       </div>
       <div class="feature">
-        <div class="prose"><h3 class="h3">Audio guide inside the visit</h3><p>Start the audio guide straight from an exhibition page. No borrowed device.</p></div>
-        <div class="demo"><video class="phone" src="assets/img/wc-exhibition-page.mp4" poster="assets/img/wc-exhibition-page.jpg" width="278" height="602" muted loop playsinline preload="none" aria-label="Screen recording of an exhibition page and its audio guide"></video><button type="button" class="chip" data-play aria-pressed="false">Play demo</button><p class="cap">Demo: opening the Being Human exhibition page and its audio guide.</p></div>
+        <div class="prose"><h3 class="h3">Audio guide inside the visit</h3><p>Start the audio guide straight from an exhibition page. A number keypad jumps to any room or object, without digging through menus.</p></div>
+        <div class="demo">
+          <div class="duo">
+            <div><video class="phone" src="assets/img/wc-exhibition-page.mp4" poster="assets/img/wc-exhibition-page.jpg" width="640" height="1384" muted loop playsinline preload="none" aria-label="Screen recording of an exhibition page and its audio guide"></video><button type="button" class="chip" data-play aria-pressed="false">Play demo</button></div>
+            <div><img src="assets/img/wc-keypad.jpg" width="373" height="756" loading="lazy" alt="Keypad screen with the prompt Enter object number or room number, digits 0 to 9, and Clear, Start and ABC buttons."></div>
+          </div>
+          <p class="cap">Demo: the Being Human exhibition page, and the keypad for instant object lookup.</p>
+        </div>
       </div>
       <div class="feature">
-        <div class="prose"><h3 class="h3">Keypad lookup</h3><p>Type a room or object number to jump to it, without digging through menus.</p></div>
-        <div class="demo"><img style="width:240px" src="assets/img/wc-utility.jpg" width="373" height="756" loading="lazy" alt="Keypad screen with the prompt Enter object number or room number, digits 0 to 9, and Clear, Start and ABC buttons."></div>
+        <div class="prose"><h3 class="h3">Visitor information in one place</h3><p>Opening times, step-free routes, directions and contact links live in one accessible hub.</p></div>
+        <div class="demo">
+          <div class="duo">
+            <div><video class="phone" src="assets/img/wc-menu-1.mp4" poster="assets/img/wc-menu-1.jpg" width="640" height="1384" muted loop playsinline preload="none" aria-label="Screen recording of the menu: About the Museum, opening times and directions"></video><button type="button" class="chip" data-play aria-pressed="false">Play demo</button></div>
+            <div><video class="phone" src="assets/img/wc-menu-2.mp4" poster="assets/img/wc-menu-2.jpg" width="640" height="1384" muted loop playsinline preload="none" aria-label="Screen recording of the accessibility, contact and language pages"></video><button type="button" class="chip" data-play aria-pressed="false">Play demo</button></div>
+          </div>
+          <p class="cap">Demo: the menu, opening times, getting here, accessibility and contact pages.</p>
+        </div>
       </div>
       <div class="feature">
-        <div class="prose"><h3 class="h3">Multi-level wayfinding</h3><p>A floor plan for every level shows where galleries and amenities are. A visitor hub keeps opening times, step-free routes and contact links in one place.</p></div>
-        <div class="demo"><img style="width:240px" src="assets/img/wc-map.jpg" width="373" height="756" loading="lazy" alt="Map screen showing a Level 0 floor plan with zoom buttons and a legend of rooms."></div>
+        <div class="prose"><h3 class="h3">Multi-level wayfinding</h3><p>An interactive floor plan for every level shows where galleries and amenities are.</p></div>
+        <div class="demo">
+          <div class="duo">
+            <div><img src="assets/img/wc-map-0.jpg" width="373" height="756" loading="lazy" alt="Map screen showing the Level 0 floor plan with zoom buttons and a numbered legend of rooms."></div>
+            <div><img src="assets/img/wc-map-1.jpg" width="373" height="756" loading="lazy" alt="Map screen showing the Level 1 floor plan with zoom buttons and a numbered legend of rooms."></div>
+          </div>
+          <p class="cap">Floor plans for Level 0 and Level 1, with a legend and zoom.</p>
+        </div>
       </div>
     </div>
-    <h3 class="h3">Concept extension: spatial audio wayfinding</h3>
+    <h3 class="h3">Concept extension: Echo Paths, spatial audio wayfinding</h3>
     <p style="max-width:40em">When tactile cues are not consistent across floors, an optional spatial audio mode helps blind and low-vision visitors move between stops. The sound shifts as the visitor turns.</p>
     <div class="phones">
       <figure><img src="assets/img/wc-concept.jpg" width="373" height="756" loading="lazy" alt="Spatial audio tour screen for Being Human: instructions to put on headphones, a compass with a red needle, and playback buttons."><figcaption class="cap">Tour start</figcaption></figure>
       <figure><img src="assets/img/wc-being.jpg" width="373" height="756" loading="lazy" alt="The same Being Human tour screen with the compass needle pointing north."><figcaption class="cap">Being Human</figcaption></figure>
       <figure><img src="assets/img/wc-1880.jpg" width="373" height="756" loading="lazy" alt="Spatial audio tour screen for the exhibition 1880 THAT, with the compass and playback buttons."><figcaption class="cap">1880 THAT</figcaption></figure>
     </div>
-    <p><a class="textlink" href="https://youtu.be/KXyYwEfIfq8" target="_blank" rel="noopener">Listen to a sample of the spatial audio guide (headphones recommended) <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr"> (YouTube, opens in new tab)</span></a></p></div>
+    <p style="max-width:40em">Here is how the spatial audio guide might sound. Earphones recommended.</p>
+    <button type="button" class="yt" data-yt="KXyYwEfIfq8" aria-label="Play the spatial audio guide tour demo video for Being Human (YouTube, earphones recommended)" data-caption="Spatial audio guide tour demo for Being Human. Better with earphones on."><img src="assets/img/wc-audio-thumb.jpg" width="1200" height="670" loading="lazy" alt=""><span class="yt__play"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg>Play with sound</span></button></div>
   </div></section>
 
   <section class="cs-sec" id="reflection" aria-labelledby="h-reflection"><div class="wrap cs-grid">
@@ -138,10 +168,16 @@
       <div><b>One end-to-end journey</b><span>Before, during and after the visit in one system.</span></div>
       <div><b>Less "search and borrow"</b><span>Audio guide and content move into one mobile flow.</span></div>
       <div><b>Self-directed wayfinding</b><span>Start or stop guidance without staff or extra hardware.</span></div>
+      <div><b>A scalable foundation</b><span>A component-based UI supports future exhibitions, tours and accessibility modes.</span></div>
     </div>
+    <figure class="fig"><img class="shot" src="assets/img/wc-flow.jpg" data-full="assets/img/wc-flow-lg.jpg" width="1600" height="754" loading="lazy" style="width:100%" alt="Five screens of the final app on a light blue background: the museum entrance, 3D audio tours, a floor map, the galleries list and the Being Human exhibition page."><figcaption class="cap">The final app flow, from opening the app to an exhibition page.</figcaption></figure>
     <div class="two">
       <div><h3 class="h3" style="margin-bottom:14px">Next for the app</h3><ul class="list"><li>Pilot usability tests in the gallery.</li><li>Check every accessibility mode end to end: screen reader, text scaling, reduced motion, high contrast.</li><li>Prototype spatial audio with NFC or QR start points.</li><li>Connect content to before, during and after the visit.</li></ul></div>
       <div><h3 class="h3" style="margin-bottom:14px">What I took away</h3><ul class="list"><li>When accessibility leads the structure, the experience is clearer for everyone.</li><li>Designing for in-the-moment use means clarity and timing come before feature count.</li><li>Prototyping is a tool for thinking and alignment, not only validation.</li></ul></div>
+    </div>
+    <div class="links">
+      <a class="btn" href="https://www.figma.com/proto/RmItWMq4FTnd4tLkeDegEd/U10-2?node-id=1-3&amp;starting-point-node-id=1%3A3" target="_blank" rel="noopener">View prototype<span class="sr"> (Figma, opens in new tab)</span></a>
+      <a class="btn btn--ghost" href="https://cdn.prod.website-files.com/68f91c991c92a747eb5b3bc1/6992868191bc9a6616479402_21002125%20Unit%2010%20Process%20Book%20Final.pdf" target="_blank" rel="noopener">Process book<span class="sr"> (PDF, opens in new tab)</span></a>
     </div></div>
   </div></section>
 
@@ -160,7 +196,7 @@
     <div class="foot__grid">
       <div><p class="h3" style="margin-bottom:6px">Find me</p>
         <ul class="label">
-          <li><a class="textlink" href="https://www.linkedin.com/in/feifey-wang/" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in new tab)</span></a></li>
+          <li><a class="textlink" href="https://www.linkedin.com/in/feifeywang" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in new tab)</span></a></li>
           <li><a class="textlink" href="https://github.com/Feifey" target="_blank" rel="noopener">GitHub<span class="sr"> (opens in new tab)</span></a></li>
           <li><a class="textlink" href="assets/Feifey_Wang_Resume_Interaction.pdf" target="_blank" rel="noopener">Resume<span class="sr"> (PDF, opens in new tab)</span></a></li>
         </ul>

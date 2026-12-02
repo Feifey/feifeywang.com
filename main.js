@@ -183,6 +183,98 @@
     lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') showPiece(lbi - 1); else if (e.key === 'ArrowRight') showPiece(lbi + 1); });
   }
 
+  /* ---------- media viewer: every image and video in a page opens larger ----------
+     Skips media inside links (project tiles navigate), inside .piece (the Creatives viewer above
+     handles those) and decorative images (alt=""). A [data-yt] button opens a YouTube video. */
+  var vMain = $('#main');
+  var vItems = vMain ? $$('img, video, [data-yt]', vMain).filter(function (el) {
+    var up = el.parentElement;
+    if (up && up.closest('a, button, .piece, [data-noview]')) return false;
+    if (el.hasAttribute('data-noview')) return false;
+    if (el.tagName === 'IMG' && el.getAttribute('alt') === '') return false;
+    return true;
+  }) : [];
+  if (vItems.length) {
+    var arrow = function (d) { return '<svg width="14" height="22" viewBox="0 0 14 22" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'; };
+    var vw = document.createElement('dialog');
+    vw.id = 'viewer'; vw.setAttribute('aria-label', 'Media viewer');
+    vw.innerHTML = '<div class="lb__top"><span class="label" id="vw-count"></span><button type="button" class="lb__btn label" id="vw-close">Close</button></div>' +
+      '<div class="lb__stage"><button type="button" class="lb__arrow" id="vw-prev" aria-label="Previous">' + arrow('M12 1 2 11l10 10') + '</button>' +
+      '<div class="vw__media" id="vw-media"></div>' +
+      '<button type="button" class="lb__arrow" id="vw-next" aria-label="Next">' + arrow('M2 1l10 10L2 21') + '</button></div>' +
+      '<div class="lb__info"><p id="vw-cap" class="vw__cap" aria-live="polite"></p></div>';
+    document.body.appendChild(vw);
+    var vwMedia = $('#vw-media'), vwi = 0, vwFrom = null;
+    var nameOf = function (el) { return el.dataset.name || el.getAttribute('alt') || el.getAttribute('aria-label') || el.dataset.caption || 'Media'; };
+    var captionOf = function (el) {
+      if (el.dataset.caption) return el.dataset.caption;
+      var fig = el.closest('figure'), fc = fig && $('figcaption', fig);
+      if (fc && fig.querySelectorAll('img,video').length === 1) return fc.textContent.trim();
+      var box = el.closest('.demo'), cap = box && $(':scope > .cap', box);
+      if (cap) return cap.textContent.trim();
+      return nameOf(el);
+    };
+    var clearViewer = function () { $$('video', vwMedia).forEach(function (v) { v.pause(); }); vwMedia.innerHTML = ''; };
+    var showItem = function (i) {
+      vwi = (i + vItems.length) % vItems.length;
+      var el = vItems[vwi], node;
+      clearViewer();
+      if (el.dataset.yt) {
+        node = document.createElement('iframe');
+        node.src = 'https://www.youtube-nocookie.com/embed/' + el.dataset.yt + '?rel=0' + (motion ? '&autoplay=1' : '');
+        node.title = nameOf(el); node.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; node.allowFullscreen = true;
+        node.className = 'vw__yt';
+      } else if (el.tagName === 'VIDEO') {
+        node = document.createElement('video');
+        node.src = el.currentSrc || el.getAttribute('src'); if (el.poster) node.poster = el.poster;
+        node.controls = true; node.playsInline = true; node.loop = el.loop; node.muted = el.muted;
+        node.setAttribute('aria-label', nameOf(el));
+        if (motion) { node.autoplay = true; }
+      } else {
+        node = document.createElement('img');
+        node.src = el.dataset.full || el.currentSrc || el.getAttribute('src'); node.alt = el.getAttribute('alt') || '';
+      }
+      vwMedia.appendChild(node);
+      $('#vw-cap').textContent = captionOf(el);
+      $('#vw-count').textContent = vItems.length > 1 ? (vwi + 1) + ' of ' + vItems.length : '';
+    };
+    var openViewer = function (i, from) {
+      vwFrom = from || null;
+      $$('video', vMain).forEach(function (v) { if (!v.paused) stopVideo(v); });
+      showItem(i);
+      if (vw.showModal) vw.showModal(); else vw.setAttribute('open', '');
+      $('#vw-close').focus();
+    };
+    vw.addEventListener('close', function () { clearViewer(); if (vwFrom) vwFrom.focus({ preventScroll: true }); });
+    $('#vw-close').addEventListener('click', function () { if (vw.close) vw.close(); else { vw.removeAttribute('open'); clearViewer(); } });
+    $('#vw-prev').addEventListener('click', function () { showItem(vwi - 1); });
+    $('#vw-next').addEventListener('click', function () { showItem(vwi + 1); });
+    $('#vw-prev').hidden = $('#vw-next').hidden = vItems.length < 2;
+    vw.addEventListener('keydown', function (e) { if (e.target.tagName === 'VIDEO') return; if (e.key === 'ArrowLeft') showItem(vwi - 1); else if (e.key === 'ArrowRight') showItem(vwi + 1); });
+    vw.addEventListener('click', function (e) { if (e.target === vw || e.target === vwMedia) vw.close ? vw.close() : vw.removeAttribute('open'); });
+
+    vItems.forEach(function (el, i) {
+      el.dataset.name = el.getAttribute('alt') || el.getAttribute('aria-label') || el.dataset.caption || 'Media';
+      if (!el.dataset.cursor) el.dataset.cursor = 'View larger';
+      if (el.tagName === 'VIDEO' && el.controls) {
+        /* a video with its own controls keeps them; a button next to it opens the viewer */
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'chip'; b.textContent = 'View larger';
+        b.setAttribute('aria-label', 'View larger: ' + nameOf(el));
+        b.addEventListener('click', function () { openViewer(i, b); });
+        el.insertAdjacentElement('afterend', b);
+        return;
+      }
+      el.classList.add('zoomable');
+      if (el.tagName !== 'BUTTON') {
+        el.tabIndex = 0; el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', 'View larger: ' + nameOf(el));
+        el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openViewer(i, el); } });
+      }
+      el.addEventListener('click', function () { openViewer(i, el); });
+    });
+  }
+
   /* ---------- copy email ---------- */
   var copy = $('#copy');
   if (copy) copy.addEventListener('click', function () {
