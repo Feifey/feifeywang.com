@@ -61,7 +61,7 @@ Plain HTML, CSS and JS, no build step. Served from this repo by GitHub Pages at 
 This site is Feifey's final project for SVA's Designing for Digital Accessibility course (instructor: Elyse). Accessibility work has to satisfy **the course requirements as well as WCAG 2.2 AA**. When unsure, check the course syllabus and rubric with Feifey; they win over this summary.
 
 ### Course final: what the redesign must deliver
-In-class presentation **Dec 8, 2026**, final due **Dec 15, 2026**.
+Final presentation in class: **Monday Dec 14, 2026** (Class 13). Class 12 on Dec 7 covers advocating for accessibility ("Make your case"), which is useful framing for the write-up and presentation.
 - **1 user task flow** through the site (for example: Home → Work → open a case study → next project).
 - **2+ high-fidelity full-page mockups** (for example Home and one case study).
 - **2 interactive elements** that are fully accessible (keyboard, screen reader, reduced motion). Candidates on the site: the Work dropdown menu, the click-to-change fun fact, the image viewer, the case-study contents bar.
