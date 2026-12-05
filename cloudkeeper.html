@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Cloudkeeper, Feifey Wang</title>
+  <meta name="description" content="A camera-free ambient care robot that watches over older adults, so their caregivers can step out of the room.">
+  <link rel="icon" href="assets/images/common/logo-ff.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Geist+Pixel&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ds.css">
+  <script>(function(){var r=document.documentElement,m=!matchMedia('(prefers-reduced-motion: reduce)').matches,d=true;try{var s=localStorage.getItem('fw-motion');if(s==='on')m=true;if(s==='off')m=false;var t=localStorage.getItem('fw-doodles');if(t==='off')d=false}catch(e){}r.classList.add(m?'motion-on':'motion-off',d?'doodles-on':'doodles-off')})();</script>
+  <script src="pixel.js" defer></script>
+</head>
+<body data-edge="clouds" data-doodles="cloud band face" data-cursor="cloud">
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="doodles" aria-hidden="true"></canvas>
+<canvas id="cursor-fx" aria-hidden="true"></canvas>
+
+<header class="bar bar--top">
+  <div class="wrap bar__in">
+    <a class="logo" href="index.html" aria-label="Feifey Wang, home">ff</a>
+    <nav class="nav" aria-label="Main">
+      <div class="navdd">
+        <button type="button" class="navdd__btn is-current" id="work-btn" aria-expanded="false" aria-controls="work-menu">Work<svg class="navdd__chev" width="9" height="6" viewBox="0 0 9 6" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <ul class="navdd__menu" id="work-menu" hidden>
+          <li><a href="work.html">All work</a></li>
+          <li><a href="cloudkeeper.html" aria-current="page">Cloudkeeper</a></li>
+          <li><a href="toiletdeliveryapp.html">Toilet Delivery</a></li>
+          <li><a href="budgie.html">Budgie</a></li>
+          <li><a href="taelor.html">Taelor</a></li>
+          <li><a href="industrious.html">Industrious</a></li>
+          <li><a href="wellcomecollection.html">Wellcome Collection</a></li>
+        </ul>
+      </div>
+      <a href="creatives.html">Creatives</a>
+      <a href="about.html">About</a>
+      <a href="assets/Feifey_Wang_Resume_Interaction.pdf" target="_blank" rel="noopener">Resume<span class="sr"> (PDF, opens in new tab)</span></a>
+    </nav>
+    <div class="toggles">
+      <button type="button" class="toggle" id="motion" aria-pressed="true"><span>Motion on</span></button>
+      <button type="button" class="toggle" id="doodle-toggle" aria-pressed="true"><span>Doodles on</span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="bar bar--bottom" id="toc" aria-label="Case study sections">
+  <div class="wrap bar__in">
+    <a href="#overview"><span class="num" aria-hidden="true">01</span>Overview</a>
+    <a href="#problem"><span class="num" aria-hidden="true">02</span>Problem</a>
+    <a href="#research"><span class="num" aria-hidden="true">03</span>Research</a>
+    <a href="#solution"><span class="num" aria-hidden="true">04</span>Solution</a>
+    <a href="#reflection"><span class="num" aria-hidden="true">05</span>Reflection</a>
+  </div>
+</nav>
+
+<div class="site">
+<main id="main" tabindex="-1" class="page">
+
+  <div class="wrap">
+    <div class="cs-hero">
+      <div class="cs-hero__crumb"><a class="textlink" href="work.html">Back to all work</a></div>
+      <div class="cs-hero__title"><span class="label">Ambient care product, 2026</span><h1 class="display" tabindex="-1">Cloudkeeper</h1></div>
+      <div class="cs-hero__lede">
+        <p class="lede">A&nbsp;camera-free ambient care robot that watches over older adults, so their caregivers can step out of the room.</p>
+        <div class="btns"><a class="btn btn--ghost" href="#film">Watch the film</a></div>
+        <p class="award"><span><b>Submitted to the Stanford Longevity Design Challenge 2026-27</b>Category: Caregiving and Daily Living. Submitted Nov&nbsp;30, 2026.</span></p>
+      </div>
+    </div>
+    <figure class="fig"><img class="cs-shot" src="assets/img/ck-hero.jpg" width="1600" height="900" alt="Concept render of Cloudkeeper: a soft cream cloud-shaped wall unit glowing warm white from behind, with speaker holes and a round button, next to a cream wristband with a thin glowing light line."><figcaption class="cap">Concept render. All product and scene images on this page are AI-generated concept renders, not photos of a&nbsp;built product.</figcaption></figure>
+    <dl class="meta">
+      <div><dt class="label">Role</dt><dd>Team PM. Research, concept and product design, done together as a&nbsp;team</dd></div>
+      <div><dt class="label">Course</dt><dd>Studio Partnership, SVA MFA Interaction Design</dd></div>
+      <div><dt class="label">Team</dt><dd>3 designers: with ShuYang Tian and Yuxuan Chen</dd></div>
+      <div><dt class="label">Methods</dt><dd>Expert interviews, co-ideation with live-in caregivers, ecosystem mapping, concept sketching</dd></div>
+      <div><dt class="label">Advisors</dt><dd>Pinar Guvenc, SOUR and SVA. Michael Tranquilli, occupational therapist, NYU Steinhardt</dd></div>
+    </dl>
+    <section class="glance" aria-labelledby="h-glance">
+      <div class="glance__head"><h2 class="label" id="h-glance">At a&nbsp;glance</h2></div>
+      <ol>
+        <li><div class="glance__top"><span class="num" aria-hidden="true">01</span></div><span class="label">Problem</span><b>For a&nbsp;live-in caregiver, the watching never stops</b><p>Caregivers lose up to 3.5 hours of sleep a&nbsp;week.</p></li>
+        <li><div class="glance__top"><span class="num" aria-hidden="true">02</span></div><span class="label">Insight</span><b>Stepping away requires credible reassurance.</b><p>Caregivers step away only once the older adult is settled, and still worry.</p></li>
+        <li><div class="glance__top"><span class="num" aria-hidden="true">03</span></div><span class="label">Solution</span><b>A&nbsp;wall cloud that listens, a&nbsp;band that buzzes</b><p>No camera. Nothing is recorded.</p></li>
+        <li><div class="glance__top"><span class="num" aria-hidden="true">04</span></div><span class="label">Outcome</span><b>A&nbsp;design concept, ready to test</b><p>Next: a&nbsp;working prototype, tested in four phases.</p></li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="stack">
+  <section class="sec pin" id="overview" aria-labelledby="h-overview"><div class="wrap sec__grid">
+    <div class="sec__head">
+      <p class="sec__no"><span class="num" aria-hidden="true">01</span><span class="label">Overview</span></p>
+      <h2 class="h2" id="h-overview">A&nbsp;second pair of eyes, without a&nbsp;camera</h2>
+      <p class="sec__take">Cloudkeeper tells the caregiver when to come. It does not lift, feed, turn or diagnose.</p>
+    </div>
+    <div class="sec__body">
+      <p class="lede">Cloudkeeper is two parts: the Cloud, a&nbsp;wall unit that senses movement and listens for a&nbsp;call, and the Band, a&nbsp;screenless wristband the caregiver wears. Together they let a&nbsp;caregiver step away without losing track of the person they care for.</p>
+      <ul class="cards"><li class="card"><b>Research</b><span>Three expert interviews and two co-ideation sessions with full-time live-in caregivers, done together as a&nbsp;team of three.</span></li><li class="card"><b>Concept and product</b><span>Early concepts, the system, the light and button language, and the film.</span></li><li class="card"><b>My part</b><span>I&nbsp;acted as the team’s PM and brought critical thinking to our decisions.</span></li></ul>
+    </div>
+  </div></section>
+
+  <section class="sec sec--dark" id="problem" data-cursor="band" aria-labelledby="h-problem">
+    <div class="edge" aria-hidden="true"></div>
+    <div class="wrap sec__grid">
+    <div class="sec__head">
+      <p class="sec__no"><span class="num" aria-hidden="true">02</span><span class="label">Problem</span></p>
+      <h2 class="h2" id="h-problem">The watching never stops</h2>
+      <p class="sec__take">“The hardest part is having to get up frequently at night.” A&nbsp;live-in caregiver.</p>
+    </div>
+    <div class="sec__body">
+      <ul class="pains"><li><b>New York expects five hours of unbroken sleep for 24-hour aides.</b></li><li><b>Caregivers lose up to 3.5 hours of sleep a&nbsp;week.</b></li><li><b>High caregiver stress is linked to moves into nursing homes.</b></li></ul>
+      <div><p class="label">Sources</p><ul class="srcs"><li>NY State Department of Labor</li><li>NYC advocacy brief, 2018</li><li>Gao et al., JAMA Network Open, 2019</li><li>US HHS ASPE</li></ul></div>
+      <figure class="fig"><img class="cs-shot" src="assets/img/ck-settle.jpg" width="1400" height="788" loading="lazy" alt="Concept render: a caregiver in green scrubs smiles as she tucks a blanket around an older woman in bed. The Cloudkeeper cloud glows warm white on the bedroom wall."><figcaption class="cap">Concept render. Caregivers step away only once the person they care for is settled.</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section class="sec sec--dark" id="research" data-cursor="lens" aria-labelledby="h-research" style="padding-bottom:var(--s8)"><div class="wrap sec__grid">
+    <div class="sec__head">
+      <p class="sec__no"><span class="num" aria-hidden="true">03</span><span class="label">Research</span></p>
+      <h2 class="h2" id="h-research">Stepping away requires credible reassurance</h2>
+      <p class="sec__take">Caregivers worried about missed alerts and dead batteries. And no one wanted a&nbsp;camera in the bedroom.</p>
+    </div>
+    <div class="sec__body">
+      <dl class="figs"><div><dd>3</dd><dt>expert interviews</dt></div><div><dd>2</dd><dt>co-ideation sessions</dt></div><div><dd>2</dd><dt>advisors</dt></div><div><dd>1</dd><dt>expert review</dt></div></dl>
+      <div class="two"><div><h3 class="h3">Who we learned from</h3><ul class="ticks"><li>Three subject matter experts.</li><li>Full-time live-in caregivers in China, in two co-ideation sessions.</li><li>Our advisors: Pinar Guvenc, and Michael Tranquilli, an occupational therapist.</li><li>An expert review by Patrícia Alves-Oliveira, Assistant Professor of Robotics, University of Michigan.</li></ul></div><div><h3 class="h3">What we heard</h3><ul class="ticks"><li>Caregivers step away only once the older adult is settled.</li><li>They worry about missing an alert, and about a&nbsp;device running out of battery.</li><li>On cameras: patients “should never be exposed while being washed.”</li></ul></div></div>
+      <figure class="fig"><img class="cs-shot" src="assets/img/ck-ecosystem.jpg" width="1800" height="1805" loading="lazy" alt="Ecosystem map in three rings. The household at the centre holds the full-time caregiver, the patient, resting time, the home and equipment. The near network holds family, other caregivers and neighbours. Formal services hold hospitals, agencies, training and public benefits. Coloured arrows mark reinforcing and balancing loops. Pain points listed: interrupted sleep, physical strain during transfers, constant vigilance, limited backup for breaks."><figcaption class="cap">Our ecosystem map of a&nbsp;live-in caregiver’s world, with the four pain points it surfaced.</figcaption></figure>
+      <div><h3 class="h3" style="margin-bottom:var(--s4)">Four insights</h3><ol class="steps"><li><span>01</span><div><b>Physical rest can coexist with mental work.</b>Caregivers may sit down while still listening and ready to respond. Being inactive is not the same as feeling restored.</div></li><li><span>02</span><div><b>Stepping away requires credible reassurance.</b>We needed to understand which duties can be covered for a&nbsp;while, and what makes that cover trustworthy.</div></li><li><span>03</span><div><b>Continuity and predictability may shape recovery.</b>Repeated interruptions came up again and again. Short daytime breaks and nighttime sleep need different answers.</div></li><li><span>04</span><div><b>Technology can introduce new mental demands.</b>A&nbsp;device can leave caregivers checking it, answering it and supervising it. Success means less overall load, not one more thing to watch.</div></li></ol></div>
+      <figure class="fig"><img class="cs-shot" src="assets/img/ck-sketches.jpg" width="1800" height="658" loading="lazy" alt="A FigJam board of early concepts: a notebook sketch of a radar and mic unit beside a bed, a Bedside Pebble status light with a wristband, Cloudkeeper and Moon Nest concept cards, a robotic arm on a bed rail, a medicine delivery robot, and a bed with a recording function, with green sticky notes on camera-free night monitoring and low-intrusion alerts."><figcaption class="cap">Early concepts from the team: Bedside Pebble, Moon Nest, a&nbsp;robotic arm, a&nbsp;medicine delivery robot, and the first Cloudkeeper sketch.</figcaption></figure>
+    </div>
+  </div></section>
+  </div>
+  <div class="reveal" aria-hidden="true">
+    <div class="reveal__pin">
+      <canvas class="reveal__cv"></canvas>
+      <div class="reveal__say" data-who="cloud band">
+        <canvas class="say__who"></canvas>
+        <p class="say__line"><span class="say__mark">\</span><span class="say__txt"><span class="say__done"></span><span class="say__wait">A&nbsp;second pair of eyes,
+without a&nbsp;camera.</span></span><span class="say__mark">/</span></p>
+        <canvas class="say__who"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec" id="solution" data-cursor="cloud" aria-labelledby="h-solution" style="border-top:0"><div class="wrap sec__grid">
+    <div class="sec__head">
+      <p class="sec__no"><span class="num" aria-hidden="true">04</span><span class="label">Solution</span></p>
+      <h2 class="h2" id="h-solution">A&nbsp;wall cloud that listens, a&nbsp;band that buzzes</h2>
+      <p class="sec__take">It tells the caregiver when to come. The care, the conversation and the human connection stay with her.</p>
+    </div>
+    <div class="sec__body">
+      <ul class="principles"><li><b>Care for the caregiver</b><span>Designed around the person who never gets to stop watching.</span></li><li><b>Dignity, no camera</b><span>Radar and sound, processed on the device. It never records.</span></li><li><b>Not a&nbsp;replacement</b><span>It does not lift, feed, turn or diagnose. A&nbsp;person gives the care.</span></li></ul>
+      <div class="features">
+        <article class="feature" aria-labelledby="f1">
+          <div class="feature__text"><span class="label">Part 1</span><h3 class="h3" id="f1">The Cloud</h3><p>A&nbsp;soft wall unit. A&nbsp;60&nbsp;GHz radar senses presence and movement, and a&nbsp;microphone with an on-device sound model listens for a&nbsp;call. Its light tells the older adult what is happening: white for all calm, blue when the call went through, green when the caregiver is coming.</p></div>
+          <div class="feature__media feature__media--wide"><img src="assets/img/ck-room.jpg" width="1400" height="788" loading="lazy" alt="Concept render of the Cloud mounted on a bedroom wall, glowing warm white around its edges, with a row of speaker holes and a round button."></div>
+        </article>
+        <article class="feature" aria-labelledby="f2">
+          <div class="feature__text"><span class="label">Part 2</span><h3 class="h3" id="f2">The Band</h3><p>A&nbsp;screenless wristband for the caregiver. When a&nbsp;selected event needs her, it buzzes, wherever she is. One tap means “Got it”: the buzz stops and the cloud turns green.</p></div>
+          <div class="feature__media feature__media--wide"><img src="assets/img/ck-band.jpg" width="1200" height="675" loading="lazy" alt="Concept render of a caregiver fastening the cream Band on her wrist. Its small pod shows one glowing amber light line."></div>
+        </article>
+        <article class="feature" aria-labelledby="f3">
+          <div class="feature__text"><span class="label">Part 3</span><h3 class="h3" id="f3">One button that teaches it</h3><p>At the bedside, the caregiver presses the cloud’s button: once if the alert was right, twice if it was wrong. If no one presses within three minutes, it alerts again. Cloudkeeper arrives trained, adjusts in the first week, then keeps learning from these presses.</p></div>
+          <div class="feature__media feature__media--wide"><img src="assets/img/ck-guide.jpg" width="1200" height="800" loading="lazy" alt="The Cloudkeeper Quick Guide card. The cloud light: white, all calm; blue, call sent; green, caregiver coming. The band: buzz, someone needs you; tap, got it, I'm coming; nonstop buzz, something unfamiliar, go check. The cloud button: press once, the alert was right; press twice, the alert was wrong; no press in 3 minutes, it alerts again."></div>
+        </article>
+      </div>
+      <div><h3 class="h3" style="margin-bottom:var(--s4)">One call, start to finish</h3>
+        <div class="shots shots--steps"><figure><img src="assets/img/ck-flow-1.jpg" width="1000" height="562" loading="lazy" alt="An older woman sits on the edge of her bed, about to stand. The cloud on the wall glows white."><figcaption class="cap">1. She starts to get up. The cloud is white.</figcaption></figure><figure><img src="assets/img/ck-flow-2.jpg" width="1000" height="563" loading="lazy" alt="The caregiver appears in the doorway as the cloud glows blue."><figcaption class="cap">2. The call goes through. The cloud turns blue and the band buzzes.</figcaption></figure><figure><img src="assets/img/ck-flow-3.jpg" width="1000" height="563" loading="lazy" alt="The caregiver kneels beside the older woman and steadies her. The cloud glows green."><figcaption class="cap">3. She taps the band. The cloud turns green: help is coming.</figcaption></figure></div>
+      </div>
+      <div class="two"><figure class="fig"><img class="cs-shot" src="assets/img/ck-alert.jpg" width="1200" height="675" loading="lazy" alt="Concept render of the caregiver sitting on a sofa in another room, looking down at the band glowing on her wrist."><figcaption class="cap">Something unfamiliar? It does not guess. The band keeps buzzing until she checks.</figcaption></figure><div><h3 class="h3">Why no camera</h3><p class="measure">The same bedroom, twice: once with a&nbsp;camera on the wall, once with the cloud. Private moments, like being washed, stay private.</p><div class="shots"><figure><img src="assets/img/ck-camera.jpg" width="1000" height="562" loading="lazy" alt="A caregiver tucks in an older woman under a wall-mounted security camera with a red light."><figcaption class="cap">With a&nbsp;camera</figcaption></figure><figure><img src="assets/img/ck-cloud.jpg" width="1000" height="563" loading="lazy" alt="The same scene with the camera replaced by the Cloudkeeper cloud on the wall."><figcaption class="cap">With Cloudkeeper</figcaption></figure></div></div></div>
+      <div class="block"><div class="block__head"><span class="label">Inside the cloud</span><h3 class="h3">Radar, a&nbsp;microphone and an on-device processor</h3><p class="measure">Everything is processed on the device. Planned price: about $99 a&nbsp;set, with an estimated mass-production cost of about $25 to $30.</p></div>
+        <figure class="fig"><img class="cs-shot" src="assets/img/ck-exploded.jpg" width="1400" height="788" loading="lazy" alt="Exploded view of the cloud unit: the cream front shell, a light ring, a green circuit board, a speaker, the pink back shell and a wall mounting plate."><figcaption class="cap">Exploded view, concept render.</figcaption></figure>
+        <figure class="fig"><img class="cs-shot" src="assets/img/ck-cutaway.jpg" width="1400" height="788" loading="lazy" alt="Cutaway of the cloud unit with labels: LED ring, 60 GHz mmWave radar for occupancy and motion, XIAO ESP32-S3 Sense main control with microphone, MAX98357A audio amplifier, speaker, physical button, USB-C power, and a separate wall mounting plate. Dimensions shown: 240 by 160 by 66 millimetres."><figcaption class="cap">Cutaway with parts and dimensions, concept render.</figcaption></figure>
+      </div>
+      <figure class="fig" id="film"><video class="film" src="assets/img/ck-film.mp4" poster="assets/img/ck-hero.jpg" width="1280" height="720" controls preload="none" playsinline aria-label="Cloudkeeper concept film, about 1 minute 30 seconds, with narration and captions"><track kind="captions" src="assets/img/ck-film.vtt" srclang="en" label="English" default></video><figcaption class="cap">Concept film, about 1&nbsp;minute 30, with narration. Captions are on; the full transcript is below.</figcaption></figure>
+      <details class="more"><summary>Film transcript</summary><div class="prose"><p>For a&nbsp;live-in caregiver, the watching never stops.</p><p>Cloudkeeper is a&nbsp;camera-free bedside companion, designed to keep listening so she doesn’t have to.</p><p>A&nbsp;soft wall unit, and a&nbsp;screenless band for the caregiver.</p><p>Inside: a&nbsp;millimeter-wave radar, a&nbsp;microphone and an on-device processor. Radar senses presence and movement. Sound-event detection listens for a&nbsp;call. Everything is processed on the device.</p><p>The band has no screen. It speaks in gentle vibration and light.</p><p>Older adult: “Could you come help me?”</p><p>When a&nbsp;selected event needs her, a&nbsp;quiet vibration reaches her, wherever she is. A&nbsp;tap on the band turns the light green, so the person calling knows help is coming. One press on the cloud closes the alert, and teaches it whether it was right.</p><p>Something unfamiliar? It doesn’t guess. It keeps buzzing until she checks.</p><p>No camera in her bedroom. Private moments stay private. The care, the conversation, the human connection: those stay with her.</p><p>Cloudkeeper. A&nbsp;second pair of eyes, without a&nbsp;camera.</p></div></details>
+    </div>
+  </div></section>
+
+  <section class="sec" id="reflection" data-cursor="heart" aria-labelledby="h-reflection"><div class="wrap sec__grid">
+    <div class="sec__head">
+      <p class="sec__no"><span class="num" aria-hidden="true">05</span><span class="label">Reflection</span></p>
+      <h2 class="h2" id="h-reflection">A&nbsp;concept, honest about what is untested</h2>
+      <p class="sec__take">The sensing, alerts and learning shown here are proposed and not yet tested.</p>
+    </div>
+    <div class="sec__body">
+      <div class="lists"><div><h3 class="h3" style="margin-bottom:var(--s3)">Risks we are watching</h3><ul class="ticks"><li>Missed alerts, and over-reliance on the device.</li><li>Sensing accuracy, placement and reliability.</li><li>The quality of the feedback that teaches it.</li><li>Privacy. And it is not a&nbsp;medical device.</li></ul></div><div><h3 class="h3" style="margin-bottom:var(--s3)">Next for Cloudkeeper</h3><ul class="ticks"><li>Build a&nbsp;working prototype and test it in four phases.</li><li>Results from the Stanford Longevity Design Challenge are still to come.</li></ul></div></div>
+      <div><h3 class="h3" style="margin-bottom:var(--s3)">What I&nbsp;took away</h3><ul class="ticks"><li><span class="todo">[Your own takeaway from leading the team as PM.]</span></li><li><span class="todo">[Your own takeaway from designing care technology without a&nbsp;camera.]</span></li></ul></div>
+    </div>
+  </div></section>
+
+  <a class="next" href="toiletdeliveryapp.html">
+    <div class="next__text"><p class="label">See next project</p><p class="display">Toilet Delivery</p><p>A&nbsp;map-based web app that helps delivery workers find a&nbsp;usable restroom, fast.</p><span class="next__go label"><span class="spr" data-spr="arrow" style="--spr:32px"></span>Next project</span></div>
+    <img src="assets/img/card-toilet.jpg" width="1200" height="800" loading="lazy" alt="">
+  </a>
+</main>
+
+<footer class="foot" data-cursor="mail" aria-labelledby="h-foot">
+  <div class="wrap">
+    <h2 class="foot__title" id="h-foot" data-word="Design for good">Let's connect</h2>
+    <div class="foot__grid">
+      <div><p class="label" style="margin-bottom:var(--s2)">Find me</p>
+        <ul>
+          <li><a class="textlink" href="https://www.linkedin.com/in/feifeywang" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in new tab)</span></a></li>
+          <li><a class="textlink" href="https://github.com/Feifey" target="_blank" rel="noopener">GitHub<span class="sr"> (opens in new tab)</span></a></li>
+          <li><a class="textlink" href="assets/Feifey_Wang_Resume_Interaction.pdf" target="_blank" rel="noopener">Resume<span class="sr"> (PDF, opens in new tab)</span></a></li>
+        </ul>
+      </div>
+      <div><p class="label" style="margin-bottom:var(--s2)">Email me</p><p><a class="textlink" href="mailto:feifeywang@gmail.com" style="text-transform:none;letter-spacing:0;font-size:var(--fs-body)">feifeywang@gmail.com</a></p></div>
+      <p class="lede">Thank you for your interest, let's collaborate!</p>
+    </div>
+    <p class="foot__end"><small>Made with lots of bobas and sweets. © Feifey Wang</small><a class="textlink" href="styleguide.html">Style guide</a></p>
+  </div>
+</footer>
+</div>
+
+</body>
+</html>
