@@ -586,6 +586,8 @@ p,li,dd,figcaption,blockquote,td,th,.lede,.prose,.proj__desc,.tile__desc{text-wr
 .award img{width:88px;height:88px;flex:none}
 .award span{display:flex;flex-direction:column;gap:2px;font-size:var(--fs-small);line-height:1.4;color:var(--mute)}
 .award b{color:var(--ink);font-weight:600}
+.award b a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.award b a:hover{color:var(--blue)}
 
 /* =====================================================================
    Style guide page: swatches, contrast table, type specimens, and each
