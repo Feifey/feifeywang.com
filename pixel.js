@@ -14,7 +14,7 @@
      The NYC set below are placeholders until Feifey's own drawings arrive.
      To use a drawing, put it in assets/doodles/ and list it in ART (name: file). */
   var ART = {
-    /* toilet: '../assets/doodles/toilet.png', */
+    /* toilet: 'assets/doodles/toilet.png', */
   };
   var S = {
     face: ['....########....', '..##ooo##ooo##..', '.#ooooo##ooooo#.', '#ooo##oooo##ooo#', '#oo#oooooooo#oo#', '#o#oo##oo##oo#o#', '#o#oooooooooo#o#', '#o#obboooobbo#o#', '#o#oo#oooo#oo#o#', '#o#ooo####ooo#o#', '#o##oooooooo##o#', '#oo##oooooo##oo#', '#ooo########ooo#', '#ooo#......#ooo#', '#ooo#......#ooo#', '#####......#####'],
@@ -308,7 +308,7 @@
 
   /* ---------- light to dark: the section before pins, the dark section slides up over it ----------
      The dark section carries a pixel New York skyline on its top edge (placeholder until Feifey draws hers).
-     To use her drawing: <div class="edge" data-art="../assets/doodles/skyline-nyc.png">. */
+     To use her drawing: <div class="edge" data-art="assets/doodles/skyline-nyc.png">. */
   /* Each case study has its own edge, picked with <body data-edge="...">:
      skyline (Toilet Delivery, New York), voice (Budgie: a voice wave with budgies perched on it),
      rail (Taelor: shirts and parcels), desk (Industrious: a shared desk with laptops, mugs and chat),

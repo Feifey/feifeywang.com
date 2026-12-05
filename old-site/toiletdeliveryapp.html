@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Toilet Delivery, Feifey Wang</title>
+  <meta name="description" content="A map-based web app that helps New York delivery workers find a usable restroom, fast.">
+  <link rel="icon" href="../assets/images/common/logo-ff.svg">
+  <link rel="apple-touch-icon" href="../assets/images/common/logo-ff.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>(function(){var m=!matchMedia('(prefers-reduced-motion: reduce)').matches;try{var s=localStorage.getItem('fw-motion');if(s==='on')m=true;if(s==='off')m=false}catch(e){}document.documentElement.classList.add(m?'motion-on':'motion-off')})();</script>
+  <script src="main.js" defer></script>
+</head>
+<body class="c-case">
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<canvas id="trail" aria-hidden="true"></canvas>
+<div id="cursor-label" aria-hidden="true"></div>
+<header class="bar bar--top" id="topbar">
+  <nav class="wrap bar__in" aria-label="Main">
+    <a class="logo" href="index.html" data-nav="home" aria-label="Feifey Wang, home"><span>ff</span></a>
+    <div class="navdd" id="work-dd">
+      <button type="button" id="work-btn" data-nav="work" aria-current="page" aria-expanded="false" aria-controls="work-menu"><span>Work</span><svg class="navdd__chev" width="9" height="6" viewBox="0 0 9 6" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <ul class="navdd__menu" id="work-menu" hidden>
+        <li><a href="work.html"><span>All work</span></a></li>
+        <li><a href="toiletdeliveryapp.html" aria-current="page"><span>Toilet Delivery</span></a></li>
+        <li><a href="budgie.html"><span>Budgie</span></a></li>
+        <li><a href="taelor.html"><span>Taelor</span></a></li>
+        <li><a href="industrious.html"><span>Industrious</span></a></li>
+        <li><a href="wellcomecollection.html"><span>Wellcome Collection</span></a></li>
+      </ul>
+    </div>
+    <a href="creatives.html" data-nav="creatives"><span>Creatives</span></a>
+    <a href="about.html" data-nav="about"><span>About</span></a>
+    <a href="../assets/Feifey_Wang_Resume_Interaction.pdf" target="_blank" rel="noopener"><span>Resume</span><span class="sr"> (PDF, opens in new tab)</span></a>
+    <button type="button" id="motion" aria-pressed="true"><span>Motion on</span></button>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+<div class="page" id="p-case">
+  <div class="wrap">
+    <div class="page-head" id="toilet-delivery">
+      <div style="grid-column:1/-1"><a class="textlink label back" href="work.html">Back to all work</a></div>
+      <h1 class="h1" id="case-h1" tabindex="-1">Toilet Delivery</h1>
+      <div class="intro">
+        <p class="lede">A map-based web app that helps New York delivery workers find a usable restroom, fast.</p>
+        <div class="links">
+          <a class="btn" href="https://hello-world-2025-final.vercel.app" target="_blank" rel="noopener">View live prototype<span class="sr"> (opens in new tab)</span></a>
+          <a class="btn btn--ghost" href="https://www.figma.com/design/jaziAifDqdu2MlJoIAUMIA/Delivery-Toilet?node-id=0-1" target="_blank" rel="noopener">Figma file<span class="sr"> (opens in new tab)</span></a>
+        </div>
+      </div>
+    </div>
+    <img class="shot" src="../assets/img/td-overview.jpg" data-full="../assets/img/td-overview-lg.jpg" width="1600" height="754" style="width:100%" alt="Five Toilet Delivery screens in a row: the logo splash, a location prompt, the restroom map, a route overview and turn-by-turn navigation.">
+    <dl class="meta">
+      <div><dt class="label">Role</dt><dd>UX and UI design, visual design, branding, user flow, research, prototyping and testing</dd></div>
+      <div><dt class="label">Timeline</dt><dd>November 2025 to present</dd></div>
+      <div><dt class="label">Team</dt><dd>1 designer, 1 developer</dd></div>
+      <div><dt class="label">Tools</dt><dd>Figma, FigJam, Google Forms, Mapbox, JavaScript, Vercel, Icon Composer</dd></div>
+    </dl>
+  </div>
+
+  <section class="cs-sec" id="overview" aria-labelledby="h-overview"><div class="wrap cs-grid">
+    <div class="cs-head"><p class="label">1. Overview</p><h2 class="h2" id="h-overview" tabindex="-1">Find a restroom that will let you in</h2></div>
+    <div class="cs-body">
+    <p class="lede">Most maps show every restroom. TD shows the ones that are open, accessible and worth the detour.</p>
+    <div class="three">
+      <div><b>Problem framing</b><span>Defined "usable access" as the core challenge.</span></div>
+      <div><b>Product design</b><span>MVP flows for a Mapbox web app.</span></div>
+      <div><b>System design</b><span>Brand and reusable UI components.</span></div>
+    </div></div>
+  </div></section>
+
+  <div class="banner"><div class="wrap"><p class="banner__t">A bathroom break shouldn't be a negotiation.</p></div></div>
+
+  <section class="cs-sec" id="problem" style="border-top:0" aria-labelledby="h-problem"><div class="wrap cs-grid">
+    <div class="cs-head"><p class="label">2. Problem</p><h2 class="h2" id="h-problem" tabindex="-1">A basic need costs time and income</h2></div>
+    <div class="cs-body">
+    <div class="two">
+      <ul class="list">
+        <li>Tight schedules, no reliable restroom access.</li>
+        <li>Restrooms are locked, "customers-only," or slow to enter.</li>
+        <li>Existing tools don't say if a restroom is usable right now.</li>
+      </ul>
+      <blockquote class="quote">"People just would say no and you are delivering in residential estate in the middle of nowhere."<cite>Commenter on r/AskUK</cite></blockquote>
+    </div></div>
+  </div></section>
+
+  <section class="cs-sec" id="research" aria-labelledby="h-research"><div class="wrap cs-grid">
+    <div class="cs-head"><p class="label">3. Research</p><h2 class="h2" id="h-research" tabindex="-1">Restrooms exist. Access is the problem.</h2></div>
+    <div class="cs-body">
+    <div class="three">
+      <div><b>Maps show existence, not access</b><span>No entry rules, hours or reliability.</span></div>
+      <div><b>Workers rely on memory and luck</b><span>Or they buy something just to get in.</span></div>
+      <div><b>Every minute affects income</b><span>Failed stops cost ratings too.</span></div>
+    </div>
+    <figure class="fig"><img class="shot" src="../assets/img/td-desk.jpg" data-full="../assets/img/td-desk-lg.jpg" width="1400" height="773" loading="lazy" style="width:100%" alt="Desk research board: Reddit threads from delivery drivers about restroom access, a YouTube summary, the NYC bathroom map and notes from news articles."><figcaption class="cap">Desk research on how drivers cope today: Reddit threads, the NYC bathroom map and news coverage.</figcaption></figure>
+    <h3 class="h3">Why a restroom is unusable during a shift</h3>
+    <div class="rings">
+      <div class="ring"><div class="ring__dial" style="--p:42" role="img" aria-label="42 percent"><span aria-hidden="true">42%</span></div><p>No usable restroom when needed</p></div>
+      <div class="ring"><div class="ring__dial" style="--p:35" role="img" aria-label="35 percent"><span aria-hidden="true">35%</span></div><p>Denied access by staff</p></div>
+      <div class="ring"><div class="ring__dial" style="--p:22.5" role="img" aria-label="22.5 percent"><span aria-hidden="true">22.5%</span></div><p>Parking or ticket risk</p></div>
+    </div></div>
+  </div></section>
+
+  <div class="banner"><div class="wrap"><p class="banner__t">"Usable" = fast, reliable, and low-friction.</p><p class="banner__s">Workers don't lack locations. They lack confidence.</p></div></div>
+
+  <section class="cs-sec" id="solution" style="border-top:0" aria-labelledby="h-solution"><div class="wrap cs-grid">
+    <div class="cs-head"><p class="label">4. Solution</p><h2 class="h2" id="h-solution" tabindex="-1">Three principles, four features</h2></div>
+    <div class="cs-body">
+    <div class="three">
+      <div><b>Predictability over proximity</b><span>Show options that are reliable, not just nearby.</span></div>
+      <div><b>Street-speed clarity</b><span>One hand, quick scanning, minimal reading.</span></div>
+      <div><b>Low-friction access</b><span>Fewer steps, no negotiation, entry details before arrival.</span></div>
+    </div>
+    <figure class="fig"><img class="shot" src="../assets/img/td-explore.jpg" data-full="../assets/img/td-explore-lg.jpg" width="1100" height="1019" loading="lazy" style="width:min(100%,640px)" alt="Figma canvas of early explorations: loading frames, map, search, favourites and location screens, and three round restroom-type icons."><figcaption class="cap">Design explorations: loading, map, search, favourites and location screens, plus restroom-type icons.</figcaption></figure>
+    <div>
+      <div class="feature">
+        <div class="prose"><h3 class="h3">Location, map and restrooms, loaded for you</h3><p>TD finds your location and loads every restroom around you. Icons show each restroom's type, on a map you can pan and zoom.</p></div>
+        <div class="demo">
+          <div class="duo">
+            <div><video class="phone" src="../assets/img/td-start.mp4" poster="../assets/img/td-start.jpg" width="640" height="1384" muted loop playsinline preload="none" aria-label="Screen recording of the app opening: the TD logo, a loading screen, then the restroom map"></video><button type="button" class="chip" data-play aria-pressed="false">Play demo</button></div>
+            <div><img src="../assets/img/td-map-icons.jpg" width="373" height="756" loading="lazy" alt="Map of Midtown Manhattan covered in restroom pins, with different icons for each restroom type and a Find Nearest button."></div>
+          </div>
+          <p class="cap">Demo: the logo splash and "Loading toilets" screen, then the map fills with restroom pins by type.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="prose"><h3 class="h3">Find nearest, and go</h3><p>Tap Find nearest or pick a restroom, and navigation starts with minimal friction.</p></div>
+        <div class="demo"><video class="phone" src="../assets/img/td-find-nearest.mp4" poster="../assets/img/td-find-nearest.jpg" width="640" height="1384" muted loop playsinline preload="none" aria-label="Screen recording of finding the nearest restroom"></video><button type="button" class="chip" data-play aria-pressed="false">Play demo</button><p class="cap">Demo: the user taps Find nearest and a walking route appears.</p></div>
+      </div>
+      <div class="feature">
+        <div class="prose"><h3 class="h3">Ranked by usability</h3><p>Restrooms are ranked by real-world usability, not distance alone. Each one shows its type and a quality rating.</p></div>
+        <div class="demo">
+          <div class="duo">
+            <div><img src="../assets/img/td-info-1.jpg" width="373" height="396" loading="lazy" alt="Restroom card for Bryant Park during navigation, showing its type, a Standard quality rating and a red Stop Navigation button."></div>
+            <div><img src="../assets/img/td-info-2.jpg" width="373" height="382" loading="lazy" alt="Restroom card for STK Steakhouse Midtown, showing it is a restaurant restroom with a quality rating and a Show Route button."></div>
+          </div>
+          <p class="cap">Restroom cards show the type and quality before you commit to the detour.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="prose"><h3 class="h3">Drive, walk or cycle</h3><p>Routes, time and distance update for each way of moving, so workers can judge if a stop fits their delivery window.</p></div>
+        <div class="demo"><video class="phone" src="../assets/img/td-different-modes.mp4" poster="../assets/img/td-different-modes.jpg" width="640" height="1384" muted loop playsinline preload="none" aria-label="Screen recording of switching between travel modes"></video><button type="button" class="chip" data-play aria-pressed="false">Play demo</button><p class="cap">Demo: the user switches travel modes and the route, time and distance update.</p></div>
+      </div>
+    </div>
+    <h3 class="h3">Design system and brand</h3>
+    <p style="max-width:40em">These features rely on quick recognition and predictable behaviour, so I built one visual system for clarity, accessibility and consistency.</p>
+    <ul class="gallery">
+      <li><img src="../assets/img/td-ds-01.jpg" data-full="../assets/img/td-ds-01-lg.jpg" width="640" height="389" loading="lazy" alt="Design system page. 01 Introduction: the brand promise of predictable, dignified restroom access, and its values."></li>
+      <li><img src="../assets/img/td-ds-02.jpg" data-full="../assets/img/td-ds-02-lg.jpg" width="640" height="389" loading="lazy" alt="Design system page. 02 Logo: the TD monogram in white on deep navy, with notes on how the T and D form a toilet shape."></li>
+      <li><img src="../assets/img/td-ds-03.jpg" data-full="../assets/img/td-ds-03-lg.jpg" width="640" height="436" loading="lazy" alt="Design system page. 03 Colours: a deep navy primary and a bright blue secondary, plus info, success, warning and error colours."></li>
+      <li><img src="../assets/img/td-ds-04.jpg" data-full="../assets/img/td-ds-04-lg.jpg" width="640" height="400" loading="lazy" alt="Design system page. Text, surface and divider colours for light and dark modes."></li>
+      <li><img src="../assets/img/td-ds-05.jpg" data-full="../assets/img/td-ds-05-lg.jpg" width="640" height="282" loading="lazy" alt="Design system page. Black and grey colour scales."></li>
+      <li><img src="../assets/img/td-ds-06.jpg" data-full="../assets/img/td-ds-06-lg.jpg" width="640" height="448" loading="lazy" alt="Design system page. SF Pro heading styles, Heading 1 to 4, with font sizes and line heights."></li>
+      <li><img src="../assets/img/td-ds-07.jpg" data-full="../assets/img/td-ds-07-lg.jpg" width="640" height="369" loading="lazy" alt="Design system page. SF Pro body styles, from large to small text, with font sizes and line heights."></li>
+      <li><img src="../assets/img/td-ds-08.jpg" data-full="../assets/img/td-ds-08-lg.jpg" width="640" height="448" loading="lazy" alt="Design system page. New York heading styles, Heading 1 to 4, with font sizes and line heights."></li>
+      <li><img src="../assets/img/td-ds-09.jpg" data-full="../assets/img/td-ds-09-lg.jpg" width="640" height="369" loading="lazy" alt="Design system page. New York body styles, from large to small text, with font sizes and line heights."></li>
+      <li><img src="../assets/img/td-ds-10.jpg" data-full="../assets/img/td-ds-10-lg.jpg" width="640" height="253" loading="lazy" alt="Design system page. 06 Spacing: a scale of spacing steps from 4 to 64 pixels."></li>
+      <li><img src="../assets/img/td-ds-11.jpg" data-full="../assets/img/td-ds-11-lg.jpg" width="640" height="438" loading="lazy" alt="Design system page. 07 Grid systems: column layouts for different screen widths."></li>
+      <li><img src="../assets/img/td-ds-12.jpg" data-full="../assets/img/td-ds-12-lg.jpg" width="640" height="324" loading="lazy" alt="Design system page. 08 Iconography: icon rules and the outline and filled icon sets."></li>
+      <li><img src="../assets/img/td-ds-13.jpg" data-full="../assets/img/td-ds-13-lg.jpg" width="640" height="630" loading="lazy" alt="Design system page. Text field states: default, focused, filled, error and disabled, with labels."></li>
+      <li><img src="../assets/img/td-ds-14.jpg" data-full="../assets/img/td-ds-14-lg.jpg" width="640" height="433" loading="lazy" alt="Design system page. 10 Selectors: dropdowns, checkboxes, radio buttons, toggles, tabs and a date picker."></li>
+      <li><img src="../assets/img/td-ds-15.jpg" data-full="../assets/img/td-ds-15-lg.jpg" width="640" height="467" loading="lazy" alt="Design system page. 11 Buttons: primary, secondary and tertiary buttons in each state and size."></li>
+    </ul></div>
+  </div></section>
+
+  <section class="cs-sec" id="reflection" aria-labelledby="h-reflection"><div class="wrap cs-grid">
+    <div class="cs-head"><p class="label">5. Reflection</p><h2 class="h2" id="h-reflection" tabindex="-1">Tested live at Studio Open Day</h2></div>
+    <div class="cs-body">
+    <p class="lede">We tested a live prototype with delivery workers, students and visitors. Nobody questioned the need. Feedback was about making fast, low-stress decisions mid-route, which confirmed our core insight: workers need to trust that access will work when it matters.</p>
+    <div class="two">
+      <blockquote class="quote">"This is actually something I need. I usually just guess and hope it works."<cite>Delivery worker, Open Day</cite></blockquote>
+      <blockquote class="quote">"I like that it doesn't show everything, just the ones that actually work."<cite>Visitor feedback</cite></blockquote>
+    </div>
+    <div class="two">
+      <div><h3 class="h3" style="margin-bottom:14px">What I took away</h3>
+        <ul class="list"><li>Find the clear insight, then design decisively.</li><li>Scope is a design decision, not a constraint.</li><li>Usability comes from subtraction.</li></ul></div>
+      <div><h3 class="h3" style="margin-bottom:14px">Next for TD</h3>
+        <ul class="list"><li>More commute options, including public transport.</li><li>Parking near each restroom.</li><li>Opening hours for restaurant restrooms.</li><li>Ratings from workers, so information goes both ways.</li></ul></div>
+    </div>
+    <div class="links">
+      <a class="btn" href="https://hello-world-2025-final.vercel.app" target="_blank" rel="noopener">View live prototype<span class="sr"> (opens in new tab)</span></a>
+      <a class="btn btn--ghost" href="https://www.figma.com/design/jaziAifDqdu2MlJoIAUMIA/Delivery-Toilet?node-id=0-1" target="_blank" rel="noopener">Full Figma file<span class="sr"> (opens in new tab)</span></a>
+    </div></div>
+  </div></section>
+
+  <a class="next" href="budgie.html" data-cursor="View Budgie" data-trail>
+    <div class="next__text"><p class="label">See next project</p><p class="h1">Budgie</p><p style="max-width:26em">A parrot-shaped desk companion that keeps long-distance friendships warm.</p></div>
+    <img src="../assets/img/bud-press.jpg" width="1600" height="1200" loading="lazy" alt="">
+  </a>
+</div>
+</main>
+
+<button type="button" class="totop up" id="totop" aria-label="Back to top" data-cursor="Top" hidden><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 17V2M1.5 8.5 8 2l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+
+<footer class="foot" id="contact" data-trail>
+  <div class="wrap">
+    <h2 class="foot__title">Let's connect</h2>
+    <div class="foot__grid">
+      <div><p class="h3" style="margin-bottom:6px">Find me</p>
+        <ul class="label">
+          <li><a class="textlink" href="https://www.linkedin.com/in/feifeywang" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in new tab)</span></a></li>
+          <li><a class="textlink" href="https://github.com/Feifey" target="_blank" rel="noopener">GitHub<span class="sr"> (opens in new tab)</span></a></li>
+          <li><a class="textlink" href="../assets/Feifey_Wang_Resume_Interaction.pdf" target="_blank" rel="noopener">Resume<span class="sr"> (PDF, opens in new tab)</span></a></li>
+        </ul>
+      </div>
+      <div><p class="h3" style="margin-bottom:14px">Email me</p>
+        <p class="addr" id="addr">feifeywang@gmail.com</p>
+        <div class="row" style="margin-top:12px"><button type="button" class="chip" id="copy">Copy email</button><span id="copied" aria-live="polite" class="count"></span></div>
+      </div>
+      <p class="foot__say">Thank you for your interest, let's collaborate!</p>
+    </div>
+    <small>Made with lots of bobas and sweets. © Feifey Wang</small>
+  </div>
+</footer>
+
+<nav class="bar bar--bottom" id="toc" aria-label="Case study sections">
+  <div class="wrap bar__in">
+    <a href="#overview" data-sec="overview"><span>1. Overview</span></a>
+    <a href="#problem" data-sec="problem"><span>2. Problem</span></a>
+    <a href="#research" data-sec="research"><span>3. Research</span></a>
+    <a href="#solution" data-sec="solution"><span>4. Solution</span></a>
+    <a href="#reflection" data-sec="reflection"><span>5. Reflection</span></a>
+  </div>
+</nav>
+</body>
+</html>

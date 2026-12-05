@@ -19,11 +19,12 @@ Plain HTML, CSS and JS, no build step. Served from this repo by GitHub Pages at 
 | `creatives.html` | Work from other fields (explore page: each piece clickable, info under each) |
 | `about.html` | About |
 | `toiletdeliveryapp.html`, `industrious.html`, `wellcomecollection.html`, `budgie.html`, `taelor.html` | Case studies |
-| `style.css` | All styles. **The `:root` tokens here are the source of truth** for colour, type and motion |
-| `main.js` | Cursor label + pixel trail, eyes that follow the cursor, fun-fact typewriter, image viewer |
-| `toc.js` | Case-study table of contents in the bottom bar |
+| `ds.css` | All styles. **The `:root` tokens here are the source of truth** for colour, type and motion |
+| `pixel.js` | Everything that moves or reacts: doodle layer, cursor companion, section transitions, statements, Work dropdown, fun fact, image viewer, contents bar, footer game, line-break tidy |
+| `old-site/` | The pre-2026 pages (with their `style.css`, `main.js`, `toc.js`), kept as a backup and hidden from search. Do not edit unless asked |
+| `redesign-plan.md` | Notes from planning the 2026 redesign |
 | `content.md` | Source of truth for copy. **Do not invent copy.** If text is missing, leave a clear placeholder and tell Feifey |
-| `design-system.md` | Phase 1 notes from the old dark Webflow site. Out of date: where it disagrees with `style.css`, `style.css` wins |
+| `design-system.md` | Phase 1 notes from the old dark Webflow site. Out of date: where it disagrees with `ds.css`, `ds.css` wins |
 | `assets/` | Images, docs, resume PDF (`assets/Feifey_Wang_Resume_Interaction.pdf`) |
 | `code/` | Older copy of the site, not linked from the live pages. Do not edit unless asked |
 | `重用/` | Feifey's raw source material, not part of the site. Do not edit |
@@ -32,7 +33,7 @@ Plain HTML, CSS and JS, no build step. Served from this repo by GitHub Pages at 
 ## Design rules (Feifey's decisions, keep them)
 
 - **Multi-page, always.** Home, Work, Creatives, About, Resume (PDF). Never collapse into a single page.
-- **2026 redesign (branch `redesign-pixel`, live before Dec 14, 2026).** Visual references: **yoyu.design** (main: 1-bit pixel characters, an interactive pixel background with an on/off switch, pixel transitions between sections, a cursor that turns into pixel shapes) and **havu.cc** (strong numbered grid, playable pixel footer game). Calm reading areas; at most one or two moving things on screen at a time. The redesign lives in `redesign/` until it replaces the live pages.
+- **2026 redesign (branch `redesign-pixel`, live before Dec 14, 2026).** Visual references: **yoyu.design** (main: 1-bit pixel characters, an interactive pixel background with an on/off switch, pixel transitions between sections, a cursor that turns into pixel shapes) and **havu.cc** (strong numbered grid, playable pixel footer game). Calm reading areas; at most one or two moving things on screen at a time. The redesign is now the live site (top-level pages); the old pages are in `old-site/`.
 - **One design system for the whole site.** No per-project colours any more; every case study uses the same tokens. (The old `.c-case`, `.c-ind`, `.c-wc`, `.c-bud`, `.c-tae` classes go away with the redesign.)
 - **Typefaces (picked Dec 4, 2026): Space Grotesk** (text and headings), **Geist Mono** (labels, numbers), **Geist Pixel** (logo, big numbers, game; 32px and up only). No other typefaces.
 - **Background illustrations are Feifey's own drawings.** Each page has its own set tied to its project (Toilet Delivery: toilets and New York things); the home page shows all of them together. Like yoyu, they live on one fixed layer that travels with you down the page, bob slowly, and gather around the cursor when it moves. Section transitions are layered, like yoyu: the section you're reading pins in place and the next one slides up over it (dark sections carry her New York skyline on their top edge), and dark to light is a light opening that grows from the cursor and shows the same doodle layer. They are driven by scrolling, so they replay in both directions, and they only run under Motion on.
@@ -67,7 +68,7 @@ Final presentation in class: **Monday Dec 14, 2026** (Class 13). Class 12 on Dec
 - **1 user task flow** through the site (for example: Home → Work → open a case study → next project).
 - **2+ high-fidelity full-page mockups** (for example Home and one case study).
 - **2 interactive elements** that are fully accessible (keyboard, screen reader, reduced motion). Candidates on the site: the Work dropdown menu, the click-to-change fun fact, the image viewer, the case-study contents bar.
-- **Style guide**: colour swatches with their contrast ratios, type styles H1 to body, button / link / chip states (default, hover, focus, active). It should match the tokens in `style.css`.
+- **Style guide**: colour swatches with their contrast ratios, type styles H1 to body, button / link / chip states (default, hover, focus, active). It should match the tokens in `ds.css`.
 - **Write-up**: what changed for screen readers, what changed on mobile, the alt text approach, and further improvements still to make. Each change should trace back to a midterm audit finding.
 
 ### Midterm audit findings the redesign should fix (and show as fixed)
@@ -103,7 +104,7 @@ The midterm audit of the old site found, among others: brand blue text failing c
 ## Working in this repo
 
 - Preview locally before calling anything done; check desktop and mobile widths.
-- Reuse the existing tokens and classes in `style.css` instead of adding new one-off values.
+- Reuse the existing tokens and classes in `ds.css` instead of adding new one-off values.
 - Ask before deleting files or large blocks of content.
 - `main` is the live site. Commit with clear messages; for big changes, use a branch and let Feifey review before merging.
 - Feifey wants design, UX and writing skills used on this work when available (for example ui-ux-pro-max, humanizer).
