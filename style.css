@@ -192,6 +192,8 @@ a.tile:hover .tile__title{color:var(--blue)}
 .life img[src$="about-lens.jpg"]{object-position:center}
 .life figcaption{font-size:clamp(16px,1.3vw,19px)}
 .banner__end{font-size:clamp(17px,1.4vw,20px);font-weight:700}
+/* focus ring on a coloured band: use the band's text colour so the ring never matches the band */
+.banner :focus-visible{outline-color:var(--on-band,#fff)}
 @media (max-width:760px){.life{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* case study */
@@ -347,6 +349,15 @@ dialog::backdrop{background:var(--bg)}
   .bar a,.bar button{font-size:11px;letter-spacing:.02em}
   .bar__in{gap:4px}
   .hero__peek{justify-self:start}
+}
+/* very narrow screens (320px, or 400% zoom): the nav no longer fits on one line, so the Motion toggle
+   wraps to a second row on the right. DOM and tab order stay the same. */
+.bar--top .bar__in{flex-wrap:wrap;row-gap:0}
+@media (max-width:376px){
+  .bar--top #motion{margin-left:auto}
+  .bar--top .logo{line-height:1}
+  .page{padding-top:calc(88px + env(safe-area-inset-top,0px))}
+  html{scroll-padding-top:112px}
 }
 /* phone refinements */
 @media (max-width:899px){.hero{min-height:0}.hero__row{padding-top:clamp(40px,8vw,72px)}}

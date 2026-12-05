@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Industrious, Feifey Wang</title>
+  <meta name="description" content="Research and strategy on what makes people choose to connect in shared coworking spaces.">
+  <link rel="icon" href="../assets/images/common/logo-ff.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Geist+Pixel&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ds.css">
+  <script>(function(){var r=document.documentElement,m=!matchMedia('(prefers-reduced-motion: reduce)').matches,d=true;try{var s=localStorage.getItem('fw-motion');if(s==='on')m=true;if(s==='off')m=false;var t=localStorage.getItem('fw-doodles');if(t==='off')d=false}catch(e){}r.classList.add(m?'motion-on':'motion-off',d?'doodles-on':'doodles-off')})();</script>
+  <script src="pixel.js" defer></script>
+</head>
+<body data-edge="desk" data-doodles="coffee bubble face" data-cursor="coffee">
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="doodles" aria-hidden="true"></canvas>
+<canvas id="cursor-fx" aria-hidden="true"></canvas>
+
+<header class="bar bar--top">
+  <div class="wrap bar__in">
+    <a class="logo" href="index.html" aria-label="Feifey Wang, home">ff</a>
+    <nav class="nav" aria-label="Main">
+      <div class="navdd">
+        <button type="button" class="navdd__btn is-current" id="work-btn" aria-expanded="false" aria-controls="work-menu">Work<svg class="navdd__chev" width="9" height="6" viewBox="0 0 9 6" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <ul class="navdd__menu" id="work-menu" hidden>
+          <li><a href="work.html">All work</a></li>
+          <li><a href="toiletdeliveryapp.html">Toilet Delivery</a></li>
+          <li><a href="budgie.html">Budgie</a></li>
+          <li><a href="taelor.html">Taelor</a></li>
+          <li><a href="industrious.html" aria-current="page">Industrious</a></li>
+          <li><a href="wellcomecollection.html">Wellcome Collection</a></li>
+        </ul>
+      </div>
+      <a href="creatives.html">Creatives</a>
+      <a href="about.html">About</a>
+      <a href="../assets/Feifey_Wang_Resume_Interaction.pdf" target="_blank" rel="noopener">Resume<span class="sr"> (PDF, opens in new tab)</span></a>
+    </nav>
+    <div class="toggles">
+      <button type="button" class="toggle" id="motion" aria-pressed="true"><span>Motion on</span></button>
+      <button type="button" class="toggle" id="doodle-toggle" aria-pressed="true"><span>Doodles on</span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="bar bar--bottom" id="toc" aria-label="Case study sections">
+  <div class="wrap bar__in">
+    <a href="#overview"><span class="num" aria-hidden="true">01</span>Overview</a>
+    <a href="#problem"><span class="num" aria-hidden="true">02</span>Problem</a>
+    <a href="#research"><span class="num" aria-hidden="true">03</span>Research</a>
+    <a href="#solution"><span class="num" aria-hidden="true">04</span>Solution</a>
+    <a href="#reflection"><span class="num" aria-hidden="true">05</span>Reflection</a>
+  </div>
+</nav>
+
+<div class="site">
+<main id="main" tabindex="-1" class="page">
+
+  <div class="wrap">
+    <div class="cs-hero">
+      <div class="cs-hero__crumb"><a class="textlink" href="work.html">Back to all work</a></div>
+      <div class="cs-hero__title"><span class="label">Research report, 2025</span><h1 class="display" tabindex="-1">Industrious</h1></div>
+      <div class="cs-hero__lede">
+        <p class="lede">Research and strategy on what makes people choose to connect in shared coworking spaces.</p>
+        <div class="btns"><a class="btn" href="../assets/docs/industrious-final-report.pdf" target="_blank" rel="noopener">View final report<span class="sr"> (PDF, opens in new tab)</span></a></div>
+      </div>
+    </div>
+    <img class="cs-shot" src="../assets/img/ind-hero.jpg" width="1600" height="1067" alt="Cover of the Industrious research report beside a grid of report pages: research goals, interview notes, insight themes and recommendation concepts.">
+    <dl class="meta">
+      <div><dt class="label">Role</dt><dd>UX researcher, synthesis, strategy, visual design</dd></div>
+      <div><dt class="label">Timeline</dt><dd>November to December 2025</dd></div>
+      <div><dt class="label">Team</dt><dd>Seren Kim, Sophie Lee</dd></div>
+      <div><dt class="label">Methods</dt><dd>Desk research, 9 user interviews, shadowing, affinity mapping, competitive analysis</dd></div>
+      <div><dt class="label">Tools</dt><dd>Figma, FigJam, Zoom</dd></div>
+    </dl>
+    <section class="glance" aria-labelledby="h-glance">
+      <div class="glance__head"><h2 class="label" id="h-glance">At a&nbsp;glance</h2></div>
+      <ol>
+        <li><div class="glance__top"><span class="num" aria-hidden="true">01</span></div><span class="label">Problem</span><b>Thoughtful spaces, inconsistent turnout</b><p>Attendance and shared-space use are inconsistent.</p></li>
+        <li><div class="glance__top"><span class="num" aria-hidden="true">02</span></div><span class="label">Insight</span><b>People want connection.
+They don’t want to perform.</b><p>Networking formats create pressure.</p></li>
+        <li><div class="glance__top"><span class="num" aria-hidden="true">03</span></div><span class="label">Solution</span><b>Three recommendations Industrious can act on</b><p>Conversation starters, peer-driven events and nuanced space.</p></li>
+        <li><div class="glance__top"><span class="num" aria-hidden="true">04</span></div><span class="label">Outcome</span><b>Pitched to Industrious</b><p>Presented to the President, the CPO and the Workplace Experience team.</p></li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="stack">
+  <section class="sec pin" id="overview" aria-labelledby="h-overview"><div class="wrap sec__grid">
+    <div class="sec__head">
+      <p class="sec__no"><span class="num" aria-hidden="true">01</span><span class="label">Overview</span></p>
+      <h2 class="h2" id="h-overview">What makes people show up</h2>
+      <p class="sec__take">The challenge wasn’t “more events.” It was designing engagement that different people would actually choose.</p>
+    </div>
+    <div class="sec__body">
+      <p class="lede">Industrious runs flexible offices and coworking spaces with a&nbsp;hospitality-led service: private offices plus shared cafés, lounges, meeting rooms and member events.</p>
+      <ul class="cards"><li class="card"><b>Planned and ran the research</b><span>Research plan, recruiting and 9 interviews.</span></li><li class="card"><b>Led analysis and synthesis</b><span>Affinity mapping into 3 core insight themes.</span></li><li class="card"><b>Pitched to Industrious</b><span>Prioritised recommendations, with leadership in the room.</span></li></ul>
+    </div>
+  </div></section>
+
+  <section class="sec sec--dark" id="problem" data-cursor="bubble" aria-labelledby="h-problem">
+    <div class="edge" aria-hidden="true"></div>
+    <div class="wrap sec__grid">
+    <div class="sec__head">
+      <p class="sec__no"><span class="num" aria-hidden="true">02</span><span class="label">Problem</span></p>
+      <h2 class="h2" id="h-problem">Thoughtful spaces, inconsistent turnout</h2>
+      <p class="sec__take">Feedback is collected about every 90 days, but it is hard to turn into clear direction.</p>
+    </div>
+    <div class="sec__body">
+      <blockquote class="bigquote"><p>“Believe it or not, there was probably less than 10 people for that whole building that came... Less than 10 people.”</p><cite class="label">Margaret Wiltshire, Industrious worker, on a&nbsp;Japanese stitching event</cite></blockquote>
+      <ul class="pains"><li><b>Attendance and shared-space use are inconsistent.</b></li><li><b>Shared spaces shape satisfaction, return visits and long-term retention.</b></li><li><b>Feedback every 90 days is hard to turn into clear direction.</b></li></ul>
+    </div>
+  </div></section>
+
+  <section class="sec sec--dark" id="research" data-cursor="lens" aria-labelledby="h-research" style="padding-bottom:var(--s8)"><div class="wrap sec__grid">
+    <div class="sec__head">
+      <p class="sec__no"><span class="num" aria-hidden="true">03</span><span class="label">Research</span></p>
+      <h2 class="h2" id="h-research">9 interviews, 3 perspectives, 3 themes</h2>
+      <p class="sec__take">People want connection.
+They don’t want to perform.</p>
+    </div>
+    <div class="sec__body">
+      <div class="two"><div><h3 class="h3">Who we spoke to</h3><ul class="ticks"><li>Industrious members</li><li>Hybrid office workers</li><li>A&nbsp;workplace operations expert</li></ul></div><div><h3 class="h3">What we wanted to learn</h3><ul class="ticks"><li>Motivation to show up</li><li>Engagement and community preferences</li><li>Hospitality, care and belonging</li><li>Value of amenities and experience strategy</li></ul></div></div>
+      <figure class="fig"><img class="cs-shot" src="../assets/img/ind-plan.jpg" width="1600" height="573" loading="lazy" alt="Slide titled Planning beside pages of the written research plan and interview guide."><figcaption class="cap">The research plan and interview guide, written to test assumptions before the interviews.</figcaption></figure>
+      <figure class="fig"><img class="cs-shot" src="../assets/img/ind-affinity.jpg" width="1600" height="1255" loading="lazy" alt="Slide titled Research Approach: a wall of sticky notes from affinity mapping, photos of the mapping session, and three summary cards for common themes, Industrious members and workers."><figcaption class="cap">Affinity outcomes: shared themes and differences across the groups.</figcaption></figure>
+      <div><h3 class="h3" style="margin-bottom:var(--s4)">Key findings</h3><div class="tblwrap" tabindex="0" role="region" aria-label="Key findings table"><table class="tbl"><thead><tr><th scope="col">Theme</th><th scope="col">Insight</th><th scope="col">Opportunity</th></tr></thead><tbody><tr><th scope="row">01 Can I&nbsp;be myself here?</th><td>People skip office events not because they don’t want connection, but because they don’t want to perform. Networking formats create pressure.</td><td>Connection that feels authentic by default: activity-based, low-pressure, clear expectations.</td></tr><tr><th scope="row">02 Control over space and work style</th><td>People want to stay focused while being around others. Most workplaces don’t support this in-between mode.</td><td>A&nbsp;spectrum of spaces, plus light signals that help people switch modes without saying a&nbsp;word.</td></tr><tr><th scope="row">03 Appreciation and bonding</th><td>When top-down systems feel cold, people lean on peer relationships for support. Shared offices can bridge that gap.</td><td>Small, recurring moments of warmth: rituals and peer-led touch points that don’t feel forced.</td></tr></tbody></table></div></div>
+    </div>
+  </div></section>
+  </div>
+  <div class="reveal" aria-hidden="true">
+    <div class="reveal__pin">
+      <canvas class="reveal__cv"></canvas>
+      <div class="reveal__say" data-who="laptop coffee">
+        <canvas class="say__who"></canvas>
+        <p class="say__line"><span class="say__mark">\</span><span class="say__txt"><span class="say__done"></span><span class="say__wait">People want connection.
+They don’t want to perform.</span></span><span class="say__mark">/</span></p>
+        <canvas class="say__who"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec" id="solution" data-cursor="laptop" aria-labelledby="h-solution" style="border-top:0"><div class="wrap sec__grid">
+    <div class="sec__head">
+      <p class="sec__no"><span class="num" aria-hidden="true">04</span><span class="label">Solution</span></p>
+      <h2 class="h2" id="h-solution">Three recommendations Industrious can act on</h2>
+      <p class="sec__take">Each one comes with a&nbsp;way to measure it.</p>
+    </div>
+    <div class="sec__body">
+      <div class="features">
+        <article class="feature" aria-labelledby="f1">
+          <div class="feature__text"><span class="label">Feature 1</span><h3 class="h3" id="f1">Low-stakes conversation starters</h3><p>Small prompts where people already pause: the coffee bar, the kitchen, the elevator screen.</p><ul class="ticks"><li>Starts from a&nbsp;shared object, so no awkward small talk.</li><li>Taking part is optional.</li><li>Measure: participation and repeat attendance.</li></ul></div>
+          <div class="feature__media feature__media--wide"><img src="../assets/img/ind-rec1.jpg" width="1312" height="936" loading="lazy" alt="Concept boards: photos of three everyday spots (coffee, eating, elevator) and prompts for each, such as a coffee bean vote and a local restaurant map."></div>
+        </article>
+        <article class="feature" aria-labelledby="f2">
+          <div class="feature__text"><span class="label">Feature 2</span><h3 class="h3" id="f2">Peer-driven events in the app</h3><p>Shift the app from broadcasting news to helping members host and join their own events.</p><ul class="ticks"><li>A&nbsp;“Host an event” flow with interest tags and light RSVP.</li><li>Bottom-up connection feels more real than top-down programming.</li><li>Measure: member-hosted events, RSVP and attendance.</li></ul></div>
+          <div class="feature__media feature__media--wide"><img src="../assets/img/ind-rec2.jpg" width="1600" height="1160" loading="lazy" alt="Concept boards: the current Industrious app events screen marked as underutilised, and example screens for hosting and searching peer-led events."></div>
+        </article>
+        <article class="feature" aria-labelledby="f3">
+          <div class="feature__text"><span class="label">Feature 3</span><h3 class="h3" id="f3">Nuanced space</h3><p>Focus micro-zones inside social areas, so people can be around others without being asked to interact.</p><ul class="ticks"><li>Seat type, light and acoustic cues mark the zone.</li><li>Simple status signals, like table signage.</li><li>Measure: fewer interruptions, use of the zones.</li></ul></div>
+          <div class="feature__media feature__media--wide"><img src="../assets/img/ind-rec3.jpg" width="1320" height="936" loading="lazy" alt="Concept boards: a sketch of an office with a zone labelled nuanced space between collaboration and focus, and photos of social areas with a small focusing zone."></div>
+        </article>
+      </div>
+      <div><h3 class="h3" style="margin-bottom:var(--s4)">Final deliverable</h3><figure class="fig"><img class="cs-shot" src="../assets/img/ind-final.jpg" data-full="../assets/img/ind-final-lg.jpg" width="1600" height="900" loading="lazy" alt="Cover slide of the Industrious Final Report: Creating natural, authentic connection in shared workspace, presented by Feifey, Seren and Sophie."><figcaption class="cap">Final pitch presented to the President, the CPO and the Workplace Experience team. Full insights report, research plan, interview guide and research archive available on request.</figcaption></figure></div>
+      <div class="btns"><a class="btn" href="../assets/docs/industrious-final-report.pdf" target="_blank" rel="noopener">View final report<span class="sr"> (PDF, opens in new tab)</span></a><a class="btn btn--ghost" href="mailto:feifeywang@gmail.com?subject=Request%20Industrious%20supporting%20materials">Request supporting materials</a></div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="reflection" data-cursor="bubble" aria-labelledby="h-reflection"><div class="wrap sec__grid">
+    <div class="sec__head">
+      <p class="sec__no"><span class="num" aria-hidden="true">05</span><span class="label">Reflection</span></p>
+      <h2 class="h2" id="h-reflection">Where it goes next</h2>
+      <p class="sec__take">Behaviours, not claims, gave the best insights.</p>
+    </div>
+    <div class="sec__body">
+      <div class="lists"><div><h3 class="h3" style="margin-bottom:var(--s3)">Next for Industrious</h3><ul class="ticks"><li>Test 1 to 2 low-stakes touch points at one location.</li><li>Prototype a&nbsp;member-led event flow in the app.</li><li>Try focus micro-zones inside social spaces.</li><li>Build a&nbsp;facilitator playbook for Workplace Experience teams.</li></ul></div><div><h3 class="h3" style="margin-bottom:var(--s3)">What I&nbsp;took away</h3><ul class="ticks"><li>Treat the interview guide like a&nbsp;hypothesis test.</li><li>Tag notes as claims or behaviours. Behaviours gave the best insights.</li><li>Frame insights as what changes, why it works, and what success looks like.</li></ul></div></div>
+    </div>
+  </div></section>
+
+  <a class="next" href="wellcomecollection.html">
+    <div class="next__text"><p class="label">See next project</p><p class="display">Wellcome Collection</p><p>A&nbsp;mobile companion that brings exhibition information and audio guides into one flow.</p><span class="next__go label"><span class="spr" data-spr="arrow" style="--spr:32px"></span>Next project</span></div>
+    <img src="../assets/img/card-wellcome.jpg" width="1200" height="800" loading="lazy" alt="">
+  </a>
+</main>
+
+<footer class="foot" data-cursor="mail" aria-labelledby="h-foot">
+  <div class="wrap">
+    <h2 class="foot__title" id="h-foot" data-word="Design for good">Let's connect</h2>
+    <div class="foot__grid">
+      <div><p class="label" style="margin-bottom:var(--s2)">Find me</p>
+        <ul>
+          <li><a class="textlink" href="https://www.linkedin.com/in/feifeywang" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in new tab)</span></a></li>
+          <li><a class="textlink" href="https://github.com/Feifey" target="_blank" rel="noopener">GitHub<span class="sr"> (opens in new tab)</span></a></li>
+          <li><a class="textlink" href="../assets/Feifey_Wang_Resume_Interaction.pdf" target="_blank" rel="noopener">Resume<span class="sr"> (PDF, opens in new tab)</span></a></li>
+        </ul>
+      </div>
+      <div><p class="label" style="margin-bottom:var(--s2)">Email me</p><p><a class="textlink" href="mailto:feifeywang@gmail.com" style="text-transform:none;letter-spacing:0;font-size:var(--fs-body)">feifeywang@gmail.com</a></p></div>
+      <p class="lede">Thank you for your interest, let's collaborate!</p>
+    </div>
+    <small>Made with lots of bobas and sweets. © Feifey Wang</small>
+  </div>
+</footer>
+</div>
+
+</body>
+</html>

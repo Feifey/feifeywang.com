@@ -32,11 +32,13 @@ Plain HTML, CSS and JS, no build step. Served from this repo by GitHub Pages at 
 ## Design rules (Feifey's decisions, keep them)
 
 - **Multi-page, always.** Home, Work, Creatives, About, Resume (PDF). Never collapse into a single page.
-- **Layout reference: melodyekbatani.com.** Clean layout with a few small playful twists from Feifey. Home is laid out like that site's home.
-- **Typeface: Montserrat** for everything main (`--sans`). Instrument Serif (`--voice`) is only for the small logo/voice accents already in use.
-- **Accent: her blue `#1A1AB8`** (`--blue`), and keep the blue banner from her original site.
-- **Each case study uses its own project colour instead of the site blue** (set by a class on the page that overrides `--blue`):
-  Toilet Delivery `#0A0766` (`.c-case`), Industrious `#113741` (`.c-ind`), Wellcome Collection `#E0EAFC` band (`.c-wc`).
+- **2026 redesign (branch `redesign-pixel`, live before Dec 14, 2026).** Visual references: **yoyu.design** (main: 1-bit pixel characters, an interactive pixel background with an on/off switch, pixel transitions between sections, a cursor that turns into pixel shapes) and **havu.cc** (strong numbered grid, playable pixel footer game). Calm reading areas; at most one or two moving things on screen at a time. The redesign lives in `redesign/` until it replaces the live pages.
+- **One design system for the whole site.** No per-project colours any more; every case study uses the same tokens. (The old `.c-case`, `.c-ind`, `.c-wc`, `.c-bud`, `.c-tae` classes go away with the redesign.)
+- **Typefaces (picked Dec 4, 2026): Space Grotesk** (text and headings), **Geist Mono** (labels, numbers), **Geist Pixel** (logo, big numbers, game; 32px and up only). No other typefaces.
+- **Background illustrations are Feifey's own drawings.** Each page has its own set tied to its project (Toilet Delivery: toilets and New York things); the home page shows all of them together. Like yoyu, they live on one fixed layer that travels with you down the page, bob slowly, and gather around the cursor when it moves. Section transitions are layered, like yoyu: the section you're reading pins in place and the next one slides up over it (dark sections carry her New York skyline on their top edge), and dark to light is a light opening that grows from the cursor and shows the same doodle layer. They are driven by scrolling, so they replay in both directions, and they only run under Motion on.
+- **Every image and video opens larger** in the viewer. Design system pages are shown in full, never folded away.
+- **Accent: cobalt `#3366FF`** (`--blue`, picked Dec 4, 2026), with ink and white. It replaced `#1A1AB8`, which was the Toilet Delivery project blue. The same cobalt is used on the dark sections (no more yellow). Contrast: 4.68:1 on white (fine for text); 4.01:1 on ink, so on dark sections use it only for big type, borders, icons and focus rings, and keep small text white.
+- **Pixel doodles** drawn from her life and work: her face character, boba, film camera, sweets, the Budgie bird, a robot head, a navigation arrow. Decorative only.
 - **No tilted / rotated elements.** None.
 - **Cursor tracker runs on every page**, not just home.
 - **Name on the home page is not oversized.** Type overall should be on the smaller side, still WCAG-compliant, with generous space between elements.
@@ -73,7 +75,7 @@ The midterm audit of the old site found, among others: brand blue text failing c
 
 ### The checks the course grades on (run them on every page you change)
 - **WAVE** scan: no errors; review alerts.
-- **Contrast**: measure every text/background pair (including each project colour and the light Wellcome band), and check with a colour-blindness simulator.
+- **Contrast**: measure every text/background pair (including text on dark sections and on the cobalt), and check with a colour-blindness simulator.
 - **Semantic structure**: one `h1` per page, no skipped heading levels, labelled landmarks (`header`, `nav`, `main`, `footer`).
 - **Keyboard and focus**: every interaction works by keyboard, logical tab order, always-visible focus (`:focus-visible` blue outline), no keyboard traps, skip link works.
 - **Forms** (if any are added): labels, clear entry and exit, accessible error messages.
