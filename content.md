@@ -80,7 +80,7 @@ Delivery workers move on tight schedules, often without reliable access to restr
 
 When the nearest option is locked, "customers-only," or hard to enter quickly, a basic need turns into lost time, stress, and unsafe workarounds. Existing restroom-finding tools rarely reflect what delivery workers actually need at street speed: certainty, fast entry, and confidence that the option is usable right now.
 
-### Anonymous Interviewee Quote
+### Quote (Reddit commenter on r/AskUK, from desk research)
 "Many pees in bottles my husband used to do. People just would say no and you are delivering in residential estate in teh middle of nowhere."
 
 ### Blue Banner
@@ -528,3 +528,13 @@ Three cards in a row, each describing a contribution area. Used on Toilet Delive
 
 ### "My Takeaways" Pattern (case study pages)
 Three cards in a row at the bottom of each case study. Dark background cards with reflective text.
+
+---
+
+## BUDGIE (budgie.html)
+
+### Recognition (from the DESIGN X EDGE email, Dec 2026)
+- Badge: assets/img/badges/design-x-edge-2026-shortlist.svg (official, use as given)
+- **Shortlisted, DESIGN X EDGE 2026**
+- One of 85 projects shortlisted after international jury review.
+- Facts: open call by PEAR & MULBERRY; 85 shortlisted, 42 selected for the annual publication. Budgie was shortlisted, not selected for the publication, so never say "selected" or "published".

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Feifey Wang, Interaction Designer</title>
+  <meta name="description" content="Portfolio of Feifey Wang, interaction designer with a graphic design background.">
+  <link rel="icon" href="../assets/images/common/logo-ff.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Geist+Pixel&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ds.css">
+  <script>(function(){var r=document.documentElement,m=!matchMedia('(prefers-reduced-motion: reduce)').matches,d=true;try{var s=localStorage.getItem('fw-motion');if(s==='on')m=true;if(s==='off')m=false;var t=localStorage.getItem('fw-doodles');if(t==='off')d=false}catch(e){}r.classList.add(m?'motion-on':'motion-off',d?'doodles-on':'doodles-off')})();</script>
+  <script src="pixel.js" defer></script>
+</head>
+<body data-doodles="face boba camera sweet bird robot arrow toilet truck pin shirt hanger coffee headphones bubble" data-cursor="face">
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="doodles" aria-hidden="true"></canvas>
+<canvas id="cursor-fx" aria-hidden="true"></canvas>
+
+<header class="bar bar--top">
+  <div class="wrap bar__in">
+    <a class="logo" href="index.html" aria-label="Feifey Wang, home" aria-current="page">ff</a>
+    <nav class="nav" aria-label="Main">
+      <div class="navdd">
+        <button type="button" class="navdd__btn" id="work-btn" aria-expanded="false" aria-controls="work-menu">Work<svg class="navdd__chev" width="9" height="6" viewBox="0 0 9 6" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <ul class="navdd__menu" id="work-menu" hidden>
+          <li><a href="work.html">All work</a></li>
+          <li><a href="toiletdeliveryapp.html">Toilet Delivery</a></li>
+          <li><a href="budgie.html">Budgie</a></li>
+          <li><a href="taelor.html">Taelor</a></li>
+          <li><a href="industrious.html">Industrious</a></li>
+          <li><a href="wellcomecollection.html">Wellcome Collection</a></li>
+        </ul>
+      </div>
+      <a href="creatives.html">Creatives</a>
+      <a href="about.html">About</a>
+      <a href="../assets/Feifey_Wang_Resume_Interaction.pdf" target="_blank" rel="noopener">Resume<span class="sr"> (PDF, opens in new tab)</span></a>
+    </nav>
+    <div class="toggles">
+      <button type="button" class="toggle" id="motion" aria-pressed="true"><span>Motion on</span></button>
+      <button type="button" class="toggle" id="doodle-toggle" aria-pressed="true"><span>Doodles on</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="site">
+<main id="main" tabindex="-1" class="page">
+  <section class="hero wrap" aria-labelledby="name">
+    <h1 class="name" id="name" tabindex="-1">Feifey Wang</h1>
+    <div class="hero__row">
+      <div class="hero__intro">
+        <p class="label">Get to know me</p>
+        <p class="lede">Interaction designer with a&nbsp;graphic design background. I'm an empathetic designer, a&nbsp;data-driven decision-maker, and a&nbsp;collaborative communicator.</p>
+        <div class="hero__links"><a class="textlink" href="https://www.linkedin.com/in/feifeywang" target="_blank" rel="noopener">Connect on LinkedIn <svg class="arrow" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr"> (opens in new tab)</span></a><a class="textlink" href="about.html">More about me</a></div>
+      </div>
+      <div class="hero__fact">
+        <p class="label">Fun fact</p>
+        <button type="button" class="fact" id="fact-next" aria-describedby="fact-hint"><span id="fact-typed" aria-hidden="true"></span><span class="fact__caret" aria-hidden="true"></span><span class="sr" id="fact-full"></span></button>
+        <div class="row">
+          <button type="button" class="chip" id="fact-pause" aria-pressed="false">Pause typing</button>
+          <span class="fact__hint" id="fact-hint">Click the fact for another one.</span>
+        </div>
+      </div>
+      <div class="hero__peek" aria-hidden="true">
+        <svg viewBox="0 0 300 250" id="face" shape-rendering="crispEdges">
+          <rect x="90" y="0" width="120" height="10" fill="#111118"/>
+          <rect x="60" y="10" width="30" height="10" fill="#111118"/>
+          <rect x="90" y="10" width="50" height="10" fill="#fff"/>
+          <rect x="140" y="10" width="20" height="10" fill="#111118"/>
+          <rect x="160" y="10" width="50" height="10" fill="#fff"/>
+          <rect x="210" y="10" width="30" height="10" fill="#111118"/>
+          <rect x="40" y="20" width="20" height="10" fill="#111118"/>
+          <rect x="60" y="20" width="80" height="10" fill="#fff"/>
+          <rect x="140" y="20" width="20" height="10" fill="#111118"/>
+          <rect x="160" y="20" width="80" height="10" fill="#fff"/>
+          <rect x="240" y="20" width="20" height="10" fill="#111118"/>
+          <rect x="30" y="30" width="10" height="10" fill="#111118"/>
+          <rect x="40" y="30" width="100" height="10" fill="#fff"/>
+          <rect x="140" y="30" width="20" height="10" fill="#111118"/>
+          <rect x="160" y="30" width="100" height="10" fill="#fff"/>
+          <rect x="260" y="30" width="10" height="10" fill="#111118"/>
+          <rect x="20" y="40" width="10" height="10" fill="#111118"/>
+          <rect x="30" y="40" width="110" height="10" fill="#fff"/>
+          <rect x="140" y="40" width="20" height="10" fill="#111118"/>
+          <rect x="160" y="40" width="110" height="10" fill="#fff"/>
+          <rect x="270" y="40" width="10" height="10" fill="#111118"/>
+          <rect x="10" y="50" width="10" height="10" fill="#111118"/>
+          <rect x="20" y="50" width="120" height="10" fill="#fff"/>
+          <rect x="140" y="50" width="20" height="10" fill="#111118"/>
+          <rect x="160" y="50" width="120" height="10" fill="#fff"/>
+          <rect x="280" y="50" width="10" height="10" fill="#111118"/>
+          <rect x="10" y="60" width="10" height="10" fill="#111118"/>
+          <rect x="20" y="60" width="110" height="10" fill="#fff"/>
+          <rect x="130" y="60" width="10" height="10" fill="#111118"/>
+          <rect x="140" y="60" width="20" height="10" fill="#fff"/>
+          <rect x="160" y="60" width="10" height="10" fill="#111118"/>
+          <rect x="170" y="60" width="110" height="10" fill="#fff"/>
+          <rect x="280" y="60" width="10" height="10" fill="#111118"/>
+          <rect x="0" y="70" width="10" height="10" fill="#111118"/>
+          <rect x="10" y="70" width="100" height="10" fill="#fff"/>
+          <rect x="110" y="70" width="20" height="10" fill="#111118"/>
+          <rect x="130" y="70" width="40" height="10" fill="#fff"/>
+          <rect x="170" y="70" width="20" height="10" fill="#111118"/>
+          <rect x="190" y="70" width="100" height="10" fill="#fff"/>
+          <rect x="290" y="70" width="10" height="10" fill="#111118"/>
+          <rect x="0" y="80" width="10" height="10" fill="#111118"/>
+          <rect x="10" y="80" width="90" height="10" fill="#fff"/>
+          <rect x="100" y="80" width="10" height="10" fill="#111118"/>
+          <rect x="110" y="80" width="80" height="10" fill="#fff"/>
+          <rect x="190" y="80" width="10" height="10" fill="#111118"/>
+          <rect x="200" y="80" width="90" height="10" fill="#fff"/>
+          <rect x="290" y="80" width="10" height="10" fill="#111118"/>
+          <rect x="0" y="90" width="10" height="10" fill="#111118"/>
+          <rect x="10" y="90" width="20" height="10" fill="#fff"/>
+          <rect x="30" y="90" width="10" height="10" fill="#111118"/>
+          <rect x="40" y="90" width="50" height="10" fill="#fff"/>
+          <rect x="90" y="90" width="10" height="10" fill="#111118"/>
+          <rect x="100" y="90" width="100" height="10" fill="#fff"/>
+          <rect x="200" y="90" width="10" height="10" fill="#111118"/>
+          <rect x="210" y="90" width="50" height="10" fill="#fff"/>
+          <rect x="260" y="90" width="10" height="10" fill="#111118"/>
+          <rect x="270" y="90" width="20" height="10" fill="#fff"/>
+          <rect x="290" y="90" width="10" height="10" fill="#111118"/>
+          <rect x="0" y="100" width="10" height="10" fill="#111118"/>
+          <rect x="10" y="100" width="20" height="10" fill="#fff"/>
+          <rect x="30" y="100" width="10" height="10" fill="#111118"/>
+          <rect x="40" y="100" width="40" height="10" fill="#fff"/>
+          <rect x="80" y="100" width="10" height="10" fill="#111118"/>
+          <rect x="90" y="100" width="120" height="10" fill="#fff"/>
+          <rect x="210" y="100" width="10" height="10" fill="#111118"/>
+          <rect x="220" y="100" width="40" height="10" fill="#fff"/>
+          <rect x="260" y="100" width="10" height="10" fill="#111118"/>
+          <rect x="270" y="100" width="20" height="10" fill="#fff"/>
+          <rect x="290" y="100" width="10" height="10" fill="#111118"/>
+          <rect x="0" y="110" width="10" height="10" fill="#111118"/>
+          <rect x="10" y="110" width="20" height="10" fill="#fff"/>
+          <rect x="30" y="110" width="10" height="10" fill="#111118"/>
+          <rect x="40" y="110" width="30" height="10" fill="#fff"/>
+          <rect x="70" y="110" width="10" height="10" fill="#111118"/>
+          <rect x="80" y="110" width="140" height="10" fill="#fff"/>
+          <rect x="220" y="110" width="10" height="10" fill="#111118"/>
+          <rect x="230" y="110" width="30" height="10" fill="#fff"/>
+          <rect x="260" y="110" width="10" height="10" fill="#111118"/>
+          <rect x="270" y="110" width="20" height="10" fill="#fff"/>
+          <rect x="290" y="110" width="10" height="10" fill="#111118"/>
+          <rect x="0" y="120" width="10" height="10" fill="#111118"/>
+          <rect x="10" y="120" width="20" height="10" fill="#fff"/>
+          <rect x="30" y="120" width="10" height="10" fill="#111118"/>
+          <rect x="40" y="120" width="20" height="10" fill="#fff"/>
+          <rect x="60" y="120" width="10" height="10" fill="#111118"/>
+          <rect x="70" y="120" width="160" height="10" fill="#fff"/>
+          <rect x="230" y="120" width="10" height="10" fill="#111118"/>
+          <rect x="240" y="120" width="20" height="10" fill="#fff"/>
+          <rect x="260" y="120" width="10" height="10" fill="#111118"/>
+          <rect x="270" y="120" width="20" height="10" fill="#fff"/>
+          <rect x="290" y="120" width="10" height="10" fill="#111118"/>
+          <rect x="0" y="130" width="10" height="10" fill="#111118"/>
+          <rect x="10" y="130" width="20" height="10" fill="#fff"/>
+          <rect x="30" y="130" width="10" height="10" fill="#111118"/>
+          <rect x="40" y="130" width="10" height="10" fill="#fff"/>
+          <rect x="50" y="130" width="10" height="10" fill="#111118"/>
+          <rect x="60" y="130" width="180" height="10" fill="#fff"/>
+          <rect x="240" y="130" width="10" height="10" fill="#111118"/>
+          <rect x="250" y="130" width="10" height="10" fill="#fff"/>
+          <rect x="260" y="130" width="10" height="10" fill="#111118"/>
+          <rect x="270" y="130" width="20" height="10" fill="#fff"/>
+          <rect x="290" y="130" width="10" height="10" fill="#111118"/>
+          <rect x="0" y="140" width="10" height="10" fill="#111118"/>
+          <rect x="10" y="140" width="20" height="10" fill="#fff"/>
+          <rect x="30" y="140" width="20" height="10" fill="#111118"/>
+          <rect x="50" y="140" width="200" height="10" fill="#fff"/>
+          <rect x="250" y="140" width="20" height="10" fill="#111118"/>
+          <rect x="270" y="140" width="20" height="10" fill="#fff"/>
+          <rect x="290" y="140" width="10" height="10" fill="#111118"/>
+          <rect x="0" y="150" width="10" height="10" fill="#111118"/>
+          <rect x="10" y="150" width="20" height="10" fill="#fff"/>
+          <rect x="30" y="150" width="20" height="10" fill="#111118"/>
+          <rect x="50" y="150" width="200" height="10" fill="#fff"/>
+          <rect x="250" y="150" width="20" height="10" fill="#111118"/>
+          <rect x="270" y="150" width="20" height="10" fill="#fff"/>
+          <rect x="290" y="150" width="10" height="10" fill="#111118"/>
+          <rect x="0" y="160" width="10" height="10" fill="#111118"/>
+          <rect x="10" y="160" width="20" height="10" fill="#fff"/>
+          <rect x="30" y="160" width="10" height="10" fill="#111118"/>
+          <rect x="40" y="160" width="20" height="10" fill="#fff"/>
+          <rect x="60" y="160" width="20" height="10" fill="#3366FF"/>
+          <rect x="80" y="160" width="140" height="10" fill="#fff"/>
+          <rect x="220" y="160" width="20" height="10" fill="#3366FF"/>
+          <rect x="240" y="160" width="20" height="10" fill="#fff"/>
+          <rect x="260" y="160" width="10" height="10" fill="#111118"/>
+          <rect x="270" y="160" width="20" height="10" fill="#fff"/>
+          <rect x="290" y="160" width="10" height="10" fill="#111118"/>
+          <rect x="0" y="170" width="10" height="10" fill="#111118"/>
+          <rect x="10" y="170" width="20" height="10" fill="#fff"/>
+          <rect x="30" y="170" width="10" height="10" fill="#111118"/>
+          <rect x="40" y="170" width="90" height="10" fill="#fff"/>
+          <rect x="130" y="170" width="10" height="10" fill="#111118"/>
+          <rect x="140" y="170" width="20" height="10" fill="#fff"/>
+          <rect x="160" y="170" width="10" height="10" fill="#111118"/>
+          <rect x="170" y="170" width="90" height="10" fill="#fff"/>
+          <rect x="260" y="170" width="10" height="10" fill="#111118"/>
+          <rect x="270" y="170" width="20" height="10" fill="#fff"/>
+          <rect x="290" y="170" width="10" height="10" fill="#111118"/>
+          <rect x="0" y="180" width="10" height="10" fill="#111118"/>
+          <rect x="10" y="180" width="20" height="10" fill="#fff"/>
+          <rect x="30" y="180" width="10" height="10" fill="#111118"/>
+          <rect x="40" y="180" width="100" height="10" fill="#fff"/>
+          <rect x="140" y="180" width="20" height="10" fill="#111118"/>
+          <rect x="160" y="180" width="100" height="10" fill="#fff"/>
+          <rect x="260" y="180" width="10" height="10" fill="#111118"/>
+          <rect x="270" y="180" width="20" height="10" fill="#fff"/>
+          <rect x="290" y="180" width="10" height="10" fill="#111118"/>
+          <rect x="0" y="190" width="10" height="10" fill="#111118"/>
+          <rect x="10" y="190" width="20" height="10" fill="#fff"/>
+          <rect x="30" y="190" width="10" height="10" fill="#111118"/>
+          <rect x="40" y="190" width="220" height="10" fill="#fff"/>
+          <rect x="260" y="190" width="10" height="10" fill="#111118"/>
+          <rect x="270" y="190" width="20" height="10" fill="#fff"/>
+          <rect x="290" y="190" width="10" height="10" fill="#111118"/>
+          <rect x="0" y="200" width="10" height="10" fill="#111118"/>
+          <rect x="10" y="200" width="20" height="10" fill="#fff"/>
+          <rect x="30" y="200" width="10" height="10" fill="#111118"/>
+          <rect x="40" y="200" width="220" height="10" fill="#fff"/>
+          <rect x="260" y="200" width="10" height="10" fill="#111118"/>
+          <rect x="270" y="200" width="20" height="10" fill="#fff"/>
+          <rect x="290" y="200" width="10" height="10" fill="#111118"/>
+          <rect x="0" y="210" width="10" height="10" fill="#111118"/>
+          <rect x="10" y="210" width="30" height="10" fill="#fff"/>
+          <rect x="40" y="210" width="10" height="10" fill="#111118"/>
+          <rect x="50" y="210" width="200" height="10" fill="#fff"/>
+          <rect x="250" y="210" width="10" height="10" fill="#111118"/>
+          <rect x="260" y="210" width="30" height="10" fill="#fff"/>
+          <rect x="290" y="210" width="10" height="10" fill="#111118"/>
+          <rect x="0" y="220" width="10" height="10" fill="#111118"/>
+          <rect x="10" y="220" width="40" height="10" fill="#fff"/>
+          <rect x="50" y="220" width="10" height="10" fill="#111118"/>
+          <rect x="60" y="220" width="180" height="10" fill="#fff"/>
+          <rect x="240" y="220" width="10" height="10" fill="#111118"/>
+          <rect x="250" y="220" width="40" height="10" fill="#fff"/>
+          <rect x="290" y="220" width="10" height="10" fill="#111118"/>
+          <rect x="0" y="230" width="10" height="10" fill="#111118"/>
+          <rect x="10" y="230" width="50" height="10" fill="#fff"/>
+          <rect x="60" y="230" width="20" height="10" fill="#111118"/>
+          <rect x="80" y="230" width="140" height="10" fill="#fff"/>
+          <rect x="220" y="230" width="20" height="10" fill="#111118"/>
+          <rect x="240" y="230" width="50" height="10" fill="#fff"/>
+          <rect x="290" y="230" width="10" height="10" fill="#111118"/>
+          <rect x="0" y="240" width="10" height="10" fill="#111118"/>
+          <rect x="10" y="240" width="70" height="10" fill="#fff"/>
+          <rect x="80" y="240" width="140" height="10" fill="#111118"/>
+          <rect x="220" y="240" width="70" height="10" fill="#fff"/>
+          <rect x="290" y="240" width="10" height="10" fill="#111118"/>
+          <g class="eye"><rect x="70" y="120" width="40" height="50" fill="#fff"/><g class="pupil"><rect x="80" y="130" width="20" height="30" fill="#111118"/><rect x="80" y="130" width="10" height="10" fill="#fff"/></g></g>
+          <g class="eye"><rect x="190" y="120" width="40" height="50" fill="#fff"/><g class="pupil"><rect x="200" y="130" width="20" height="30" fill="#111118"/><rect x="200" y="130" width="10" height="10" fill="#fff"/></g></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap home-work" aria-labelledby="home-work">
+    <div class="page-head page-head--home">
+      <h2 class="h1" id="home-work">Work</h2>
+      <div class="intro"><p class="lede">Selected projects across product design, research and mobile. Each case study follows the same five parts.</p></div>
+    </div>
+    <ul class="tiles tiles--two tiles--dark">
+      <li><a class="tile" href="toiletdeliveryapp.html">
+        <span class="tile__view" aria-hidden="true">View Toilet Delivery</span>
+        <div class="tile__media"><img src="../assets/img/card-toilet.jpg" width="1200" height="800" alt="Three phone screens of the Toilet Delivery app: a city map covered in restroom pins, a restroom detail card, and a route with a stop navigation button."></div>
+        <div class="tile__info"><div class="tile__top"><h3 class="tile__title">Toilet Delivery</h3><p class="label">Web app, 2025 to now</p></div>
+        <p class="tile__desc">A&nbsp;map-based web app that helps delivery workers quickly find usable restrooms with confidence.</p></div>
+      </a></li>
+      <li><a class="tile" href="budgie.html">
+        <span class="tile__view" aria-hidden="true">View Budgie</span>
+        <div class="tile__media"><img src="../assets/img/bud-press.jpg" width="1600" height="1200" loading="lazy" alt="A hand reaching to press the beak of Budgie, a small parrot-shaped device perched on a computer monitor."></div>
+        <div class="tile__info"><div class="tile__top"><h3 class="tile__title">Budgie</h3><p class="label">Connected product, 2026</p></div>
+        <p class="tile__desc">A&nbsp;parrot-shaped desk companion that lets long-distance friends send short voice messages, beak to beak.</p></div>
+      </a></li>
+      <li><a class="tile" href="taelor.html">
+        <span class="tile__view" aria-hidden="true">View Taelor</span>
+        <div class="tile__media"><img src="../assets/img/tae-card.jpg" width="1001" height="667" loading="lazy" alt="The redesigned Taelor Meet the team page, with two stylists standing at a clothing rail."></div>
+        <div class="tile__info"><div class="tile__top"><h3 class="tile__title">Taelor</h3><p class="label">UX/UI and marketing design, 2026</p></div>
+        <p class="tile__desc">Website, warehouse tool and brand touchpoints for a&nbsp;menswear rental startup.</p></div>
+      </a></li>
+      <li><a class="tile" href="industrious.html">
+        <span class="tile__view" aria-hidden="true">View Industrious</span>
+        <div class="tile__media"><img src="../assets/img/card-industrious.jpg" width="1200" height="800" loading="lazy" alt="Pages from the Industrious research report: research goals, interview notes, insight themes and photos of coworking spaces."></div>
+        <div class="tile__info"><div class="tile__top"><h3 class="tile__title">Industrious</h3><p class="label">Research report, 2025</p></div>
+        <p class="tile__desc">Research-driven strategy on how workplace behaviors, social comfort and control shape engagement in shared coworking spaces.</p></div>
+      </a></li>
+      <li><a class="tile" href="wellcomecollection.html">
+        <span class="tile__view" aria-hidden="true">View Wellcome Collection</span>
+        <div class="tile__media"><img src="../assets/img/card-wellcome.jpg" width="1200" height="800" loading="lazy" alt="Four phone screens of the Wellcome Collection companion app: the museum entrance, an exhibition list, a gallery page and a colour-coded floor map."></div>
+        <div class="tile__info"><div class="tile__top"><h3 class="tile__title">Wellcome Collection</h3><p class="label">Mobile prototype, 2025</p></div>
+        <p class="tile__desc">A&nbsp;mobile-first companion that brings exhibition information and audio guides into one accessible, in-gallery flow.</p></div>
+      </a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" data-cursor="mail" aria-labelledby="h-foot">
+  <div class="wrap">
+    <h2 class="foot__title" id="h-foot" data-word="Design for good">Let's connect</h2>
+    <div class="foot__grid">
+      <div><p class="label" style="margin-bottom:var(--s2)">Find me</p>
+        <ul>
+          <li><a class="textlink" href="https://www.linkedin.com/in/feifeywang" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in new tab)</span></a></li>
+          <li><a class="textlink" href="https://github.com/Feifey" target="_blank" rel="noopener">GitHub<span class="sr"> (opens in new tab)</span></a></li>
+          <li><a class="textlink" href="../assets/Feifey_Wang_Resume_Interaction.pdf" target="_blank" rel="noopener">Resume<span class="sr"> (PDF, opens in new tab)</span></a></li>
+        </ul>
+      </div>
+      <div><p class="label" style="margin-bottom:var(--s2)">Email me</p><p><a class="textlink" href="mailto:feifeywang@gmail.com" style="text-transform:none;letter-spacing:0;font-size:var(--fs-body)">feifeywang@gmail.com</a></p></div>
+      <p class="lede">Thank you for your interest, let's collaborate!</p>
+    </div>
+    <small>Made with lots of bobas and sweets. © Feifey Wang</small>
+  </div>
+</footer>
+</div>
+
+</body>
+</html>
