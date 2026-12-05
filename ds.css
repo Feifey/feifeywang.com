@@ -56,6 +56,8 @@ button{cursor:pointer}
 #doodles{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 #cursor-fx{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
 .doodles-off #doodles{display:none}
+/* phones have no side margins, so the doodles drift over text: keep them fainter there so reading stays calm */
+@media (max-width:600px){#doodles{opacity:.5}}
 .site{position:relative;z-index:1}
 
 /* ---------- top bar ---------- */
@@ -278,7 +280,7 @@ details.more[open] summary::after{content:"-"}
 .px-cover{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
 
 /* ---------- media you can open larger ---------- */
-.zoom{display:block;position:relative;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;text-align:inherit;cursor:zoom-in;width:100%}
+.zoom{min-height:44px;display:block;position:relative;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;text-align:inherit;cursor:zoom-in;width:100%}
 .zoom img{display:block;width:100%}
 .zoom__tag,.vzoom{position:absolute;right:8px;top:8px;display:grid;place-items:center;background:var(--paper);border:1.5px solid var(--ink);color:var(--ink)}
 .zoom__tag{width:32px;height:32px;opacity:0;transition:opacity var(--t-fast) linear;pointer-events:none}
@@ -566,6 +568,17 @@ p,li,dd,figcaption,blockquote,td,th,.lede,.prose,.proj__desc,.tile__desc{text-wr
   .bar--top .logo{justify-self:start}
   .bar--top .toggles{justify-self:end}
 }
+/* phones: the spacing above is for wide screens. Tighter items so logo and nav fit on one row,
+   and the contents bar drops its decorative numbers so all five sections fit without scrolling */
+@media (max-width:600px){
+  .bar--top .nav{gap:0;margin-left:auto}
+  .bar--top .nav>a,.bar .navdd__btn{padding:0 7px;letter-spacing:0;font-size:11.5px}
+  .bar--top .toggles{width:100%;justify-content:flex-end;padding-bottom:6px}
+  .bar--bottom .bar__in{gap:var(--s3);justify-content:space-between}
+  .bar--bottom a{letter-spacing:0;font-size:11.5px}
+  .bar--bottom a .num{display:none}
+}
+@media (max-width:360px){.bar--top .bar__in{column-gap:4px}.bar--top .nav>a,.bar .navdd__btn{padding:0 4px;font-size:11px}.bar--bottom a{font-size:11px}}
 /* Work dropdown: a button that opens a list of the case studies (click, Enter or Space; arrows move; Esc closes) */
 .navdd{position:relative;display:flex}
 .navdd__btn{cursor:pointer}
@@ -586,6 +599,8 @@ p,li,dd,figcaption,blockquote,td,th,.lede,.prose,.proj__desc,.tile__desc{text-wr
 .award img{width:88px;height:88px;flex:none}
 .award span{display:flex;flex-direction:column;gap:2px;font-size:var(--fs-small);line-height:1.4;color:var(--mute)}
 .award b{color:var(--ink);font-weight:600}
+.award b a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.award b a:hover{color:var(--blue)}
 
 /* =====================================================================
    Style guide page: swatches, contrast table, type specimens, and each
@@ -633,3 +648,10 @@ p,li,dd,figcaption,blockquote,td,th,.lede,.prose,.proj__desc,.tile__desc{text-wr
 .sg-motion div{display:flex;flex-direction:column;gap:var(--s2);padding-top:var(--s4);border-top:1px solid var(--line)}
 .sg-motion dd{font-size:var(--fs-small);line-height:1.5}
 code{font-family:var(--mono);font-size:.9em}
+
+/* style guide on very narrow phones: one state per row so the button demos never overflow */
+@media (max-width:360px){.sg-states{grid-template-columns:minmax(0,1fr)}}
+
+/* a short sequence of frames (Cloudkeeper: one call, start to finish): stacked on phones, side by side when there is room */
+.shots--steps{grid-template-columns:minmax(0,1fr)}
+@media (min-width:600px){.shots--steps{grid-template-columns:repeat(3,minmax(0,1fr))}}

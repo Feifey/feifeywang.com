@@ -50,6 +50,11 @@
     pin: ['................', '.....######.....', '....#oooooo#....', '...#oo####oo#...', '...#o#....#o#...', '...#o#....#o#...', '...#oo####oo#...', '....#oooooo#....', '.....#oooo#.....', '......#oo#......', '.......##.......', '................', '................', '................', '................', '................'],
     /* small icons */
     heart: ['.##...##.', '####.####', '#########', '#########', '.#######.', '..#####..', '...###...', '....#....'],
+    /* Cloudkeeper: the wall cloud (speaker holes and button) and the screenless band with its light line */
+    cloud: ['................', '................', '................', '......####......', '....##oooo##....', '...#oooooooo#...', '.###oooooooo###.', '#oooooooooooooo#', '#oooooooooooooo#', '#oo#o#o#oooo##o#', '#ooo#o#ooooo##o#', '.#oooooooooooo#.', '..############..', '................', '................', '................'],
+    band: ['................', '.....######.....', '.....#oooo#.....', '.....#o##o#.....', '.....#oooo#.....', '....########....', '...#oooooooo#...', '...#ooooyooo#...', '...#ooooyooo#...', '...#ooooyooo#...', '...#oooooooo#...', '....########....', '.....#oooo#.....', '.....#oooo#.....', '.....######.....', '................'],
+    /* a bigger eye for the home project tiles: white, cobalt iris, ink pupil with a shine */
+    eye16: ['.....######.....', '...##oooooo##...', '..#ooo#bb#ooo#..', '.#ooo#bbbb#ooo#.', '#ooo#bbo#bb#ooo#', '#ooo#bb##bb#ooo#', '.#ooo#bbbb#ooo#.', '..#ooo#bb#ooo#..', '...##oooooo##...', '.....######.....'],
     eye: ['...#####...', '.##.....##.', '#...###...#', '#..#####..#', '#...###...#', '.##.....##.', '...#####...'],
     link: ['..#####', '.....##', '....#.#', '...#..#', '..#....', '.#.....', '#......'],
     mail: ['###########', '##.......##', '#.#.....#.#', '#..#...#..#', '#...#.#...#', '#....#....#', '#.........#', '###########'],
@@ -310,7 +315,7 @@
      The dark section carries a pixel New York skyline on its top edge (placeholder until Feifey draws hers).
      To use her drawing: <div class="edge" data-art="assets/doodles/skyline-nyc.png">. */
   /* Each case study has its own edge, picked with <body data-edge="...">:
-     skyline (Toilet Delivery, New York), voice (Budgie: a voice wave with budgies perched on it),
+     skyline (Toilet Delivery, New York), voice (Budgie: a voice wave with budgies perched on it), clouds (Cloudkeeper),
      rail (Taelor: shirts and parcels), desk (Industrious: a shared desk with laptops, mugs and chat),
      museum (Wellcome Collection: the gallery front, framed pictures and audio-guide headphones). */
   function edgeArt(w, theme) {
@@ -333,6 +338,12 @@
       birds.forEach(function (f) { for (var k = -8; k <= 8; k++) if (at(f) + k >= 0 && at(f) + k < cols) hs[at(f) + k] = 1; });
       for (x = 0; x < cols; x++) box(x, 0, 1, hs[x]);
       birds.forEach(function (f) { stamp('bird', at(f), 1); });
+    } else if (theme === 'clouds') {   /* Cloudkeeper: soft rolling puffs with the cloud unit resting on them */
+      var ch = []; for (x = 0; x < cols; x++) ch[x] = 1 + Math.round(Math.abs(Math.sin(x * .19)) * 3);
+      var clouds = wide ? [.2, .5, .8] : [.5];
+      clouds.forEach(function (f) { for (var k = -9; k <= 9; k++) if (at(f) + k >= 0 && at(f) + k < cols) ch[at(f) + k] = 1; });
+      for (x = 0; x < cols; x++) box(x, 0, 1, ch[x]);
+      clouds.forEach(function (f) { stamp('cloud', at(f), 1, true); });
     } else if (theme === 'rail') {
       box(0, 0, cols, 1);
       for (var p = 10; p < cols + 10; p += 28) {

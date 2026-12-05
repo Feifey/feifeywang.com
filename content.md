@@ -538,3 +538,47 @@ Three cards in a row at the bottom of each case study. Dark background cards wit
 - **Shortlisted, DESIGN X EDGE 2026**
 - One of 85 projects shortlisted after international jury review.
 - Facts: open call by PEAR & MULBERRY; 85 shortlisted, 42 selected for the annual publication. Budgie was shortlisted, not selected for the publication, so never say "selected" or "published".
+
+---
+
+## CLOUDKEEPER (cloudkeeper.html)
+# Source: the team's competition folder (Product Brief, Deck, submission form, video script), the FigJam "Studio Partnership_Research" board, and Feifey's notes. Added Dec 5, 2026.
+
+### Facts
+- Three-person team, SVA MFA Interaction Design (2nd year): Chien-Fei (Feifey) Wang, ShuYang Tian, Yuxuan Chen. Everyone did the work together; Feifey acted as team PM and brought critical thinking.
+- Course: Studio Partnership, SVA.
+- Submitted to the Stanford Longevity Design Challenge 2026-27 on Nov 30, 2026. Category: Caregiving and Daily Living. Results not out yet.
+- Advisors: Pinar Guvenc (Partner at SOUR; SVA MFA IxD faculty), Michael Tranquilli (occupational therapist, NYU Steinhardt).
+- Expert reviewer: Patrícia Alves-Oliveira (Assistant Professor of Robotics, University of Michigan).
+- One line: Cloudkeeper is a camera-free ambient care robot that watches over older adults, so their caregivers can step out of the room.
+- Tagline: A second pair of eyes, without a camera.
+- Wording rule from the team: say "older adults who need caregivers".
+
+### Product
+- The Cloud: wall unit, 60 GHz mmWave radar, MEMS mic with an on-device sound-event model. Never records.
+- Light: white = all calm, blue = call went through, green = caregiver coming.
+- Cloud button: press once = alert was right, twice = wrong. No press in 3 minutes = it alerts again.
+- The Band: screenless haptic wristband. Tap = "Got it": stops the buzz, cloud turns green. Unfamiliar event: band buzzes nonstop until checked.
+- Learning: arrives trained, adjusts in week one, then learns from button presses.
+- Does not lift, feed, turn or diagnose. Not a medical device.
+- Price about $99 per set; mass-production cost about $25-30.
+- Design concept: sensing, alerts and learning are proposed and not yet tested. Next step: test a working prototype in 4 phases.
+
+### Problem (deck)
+- Quote, a live-in caregiver: "The hardest part is having to get up frequently at night."
+- NY expects 5 hours of unbroken sleep for 24-hour aides. Caregivers lose up to 3.5 hours of sleep a week. High caregiver stress is linked to nursing home moves.
+- Sources: NY State DOL; NYC advocacy brief 2018; Gao et al., JAMA Network Open 2019; US HHS ASPE.
+
+### Research
+- 3 SME interviews; 2 co-ideation sessions with full-time live-in caregivers in China.
+- Caregivers step away only once the older adult is settled; they worry about missed alerts and dead batteries.
+- On cameras: patients "should never be exposed while being washed."
+- Insights (FigJam): 01 Physical rest can coexist with mental work. 02 Stepping away requires credible reassurance. 03 Continuity and predictability may shape recovery. 04 Technology can introduce new mental demands.
+- Ecosystem map pain points: interrupted sleep, physical strain during transfers, constant vigilance, limited backup for breaks.
+- Early concepts: Bedside Pebble, Moon Nest, robotic arm, medicine delivery robot, first Cloudkeeper sketch.
+- Principles: Care for the caregiver / Dignity, no camera / Not a replacement.
+- Risks: missed alerts, over-reliance, feedback quality, sensing accuracy, placement, reliability, privacy, not a medical device.
+
+### Still needed from Feifey
+- Her own takeaways for the Reflection section.
+- Check the film captions (assets/img/ck-film.vtt) against the final cut.
