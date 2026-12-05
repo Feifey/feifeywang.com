@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Style guide, Feifey Wang</title>
+  <meta name="description" content="The design system behind feifeywang.com: colours with contrast ratios, type styles and control states.">
+  <link rel="icon" href="assets/images/common/logo-ff.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Geist+Pixel&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ds.css">
+  <script>(function(){var r=document.documentElement,m=!matchMedia('(prefers-reduced-motion: reduce)').matches,d=true;try{var s=localStorage.getItem('fw-motion');if(s==='on')m=true;if(s==='off')m=false;var t=localStorage.getItem('fw-doodles');if(t==='off')d=false}catch(e){}r.classList.add(m?'motion-on':'motion-off',d?'doodles-on':'doodles-off')})();</script>
+  <script src="pixel.js" defer></script>
+</head>
+<body data-doodles="face robot arrow boba camera sweet" data-cursor="arrow">
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="doodles" aria-hidden="true"></canvas>
+<canvas id="cursor-fx" aria-hidden="true"></canvas>
+
+<header class="bar bar--top">
+  <div class="wrap bar__in">
+    <a class="logo" href="index.html" aria-label="Feifey Wang, home">ff</a>
+    <nav class="nav" aria-label="Main">
+      <div class="navdd">
+        <button type="button" class="navdd__btn" id="work-btn" aria-expanded="false" aria-controls="work-menu">Work<svg class="navdd__chev" width="9" height="6" viewBox="0 0 9 6" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <ul class="navdd__menu" id="work-menu" hidden>
+          <li><a href="work.html">All work</a></li>
+          <li><a href="toiletdeliveryapp.html">Toilet Delivery</a></li>
+          <li><a href="budgie.html">Budgie</a></li>
+          <li><a href="taelor.html">Taelor</a></li>
+          <li><a href="industrious.html">Industrious</a></li>
+          <li><a href="wellcomecollection.html">Wellcome Collection</a></li>
+        </ul>
+      </div>
+      <a href="creatives.html">Creatives</a>
+      <a href="about.html">About</a>
+      <a href="assets/Feifey_Wang_Resume_Interaction.pdf" target="_blank" rel="noopener">Resume<span class="sr"> (PDF, opens in new tab)</span></a>
+    </nav>
+    <div class="toggles">
+      <button type="button" class="toggle" id="motion" aria-pressed="true"><span>Motion on</span></button>
+      <button type="button" class="toggle" id="doodle-toggle" aria-pressed="true"><span>Doodles on</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="site">
+<main id="main" tabindex="-1" class="page">
+  <div class="wrap">
+    <div class="page-head">
+      <div class="page-head__title"><span class="label">One system, every page</span><h1 class="display" tabindex="-1">Style guide</h1></div>
+      <div class="page-head__lede"><p class="lede">The colours, type and states behind this site. Every value comes from the tokens in <code>ds.css</code>, and every colour pair lists its measured contrast ratio against WCAG 2.2 AA.</p></div>
+    </div>
+
+    <section class="sec sg-sec" aria-labelledby="sg-colour">
+      <div class="sec__grid">
+        <div class="sec__head"><div class="sec__no"><span class="num" aria-hidden="true">01</span><h2 class="h2" id="sg-colour">Colour</h2></div><p class="sec__take">Ink, white and one cobalt accent. No per-project colours.</p></div>
+        <div class="sec__body">
+        <ul class="sg-swatches">
+          <li class="sg-sw"><span class="sg-sw__chip" style="background:var(--ink)" aria-hidden="true"></span><span class="sg-sw__name">--ink</span><span class="sg-sw__hex">#111118</span><span class="sg-sw__use">Text, headings, dark sections, buttons</span></li>
+          <li class="sg-sw"><span class="sg-sw__chip" style="background:var(--paper)" aria-hidden="true"></span><span class="sg-sw__name">--paper</span><span class="sg-sw__hex">#FFFFFF</span><span class="sg-sw__use">Page background, text on dark</span></li>
+          <li class="sg-sw"><span class="sg-sw__chip" style="background:var(--blue)" aria-hidden="true"></span><span class="sg-sw__name">--blue</span><span class="sg-sw__hex">#3366FF</span><span class="sg-sw__use">Cobalt accent: links on hover, focus ring, big numbers, banners</span></li>
+          <li class="sg-sw"><span class="sg-sw__chip" style="background:var(--mute)" aria-hidden="true"></span><span class="sg-sw__name">--mute</span><span class="sg-sw__hex">#5A5A66</span><span class="sg-sw__use">Secondary text and labels on light</span></li>
+          <li class="sg-sw"><span class="sg-sw__chip" style="background:var(--mute-dark)" aria-hidden="true"></span><span class="sg-sw__name">--mute-dark</span><span class="sg-sw__hex">#A3A3B3</span><span class="sg-sw__use">Secondary text on dark sections</span></li>
+          <li class="sg-sw"><span class="sg-sw__chip" style="background:var(--paper-2)" aria-hidden="true"></span><span class="sg-sw__name">--paper-2</span><span class="sg-sw__hex">#F6F6F8</span><span class="sg-sw__use">Image wells and quote cards</span></li>
+          <li class="sg-sw"><span class="sg-sw__chip" style="background:var(--line)" aria-hidden="true"></span><span class="sg-sw__name">--line</span><span class="sg-sw__hex">#E2E2E8</span><span class="sg-sw__use">Dividers on light (decoration only)</span></li>
+          <li class="sg-sw"><span class="sg-sw__chip" style="background:var(--line-dark)" aria-hidden="true"></span><span class="sg-sw__name">--line-dark</span><span class="sg-sw__hex">#2C2C38</span><span class="sg-sw__use">Dividers on dark (decoration only)</span></li>
+          <li class="sg-sw"><span class="sg-sw__chip" style="background:var(--doodle)" aria-hidden="true"></span><span class="sg-sw__name">--doodle</span><span class="sg-sw__hex">#DCDCE3</span><span class="sg-sw__use">Background doodles (decoration only)</span></li>
+        </ul>
+        <h3 class="h3">Contrast ratios</h3>
+        <p class="small sg-note">AA needs 4.5:1 for normal text, 3:1 for large text (24px, or 19px bold) and for borders, icons and focus rings. Checked with a colour-blindness simulator as well: nothing relies on colour alone, links are underlined and states change shape or fill too.</p>
+        <div class="tblwrap" tabindex="0" role="region" aria-labelledby="sg-ratios"><table class="tbl sg-tbl">
+          <caption class="sr" id="sg-ratios">Contrast ratios of every colour pair used on the site</caption>
+          <thead><tr><th scope="col">Pair</th><th scope="col">Ratio</th><th scope="col">Result</th><th scope="col">Where it is used</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="sg-pair" style="color:var(--ink);background:var(--paper)" aria-hidden="true">Aa</span><span class="sg-pair__names">--ink on --paper</span></th><td>18.80:1</td><td>Pass, AAA</td><td>Body text and headings</td></tr>
+            <tr><th scope="row"><span class="sg-pair" style="color:var(--ink);background:var(--paper-2)" aria-hidden="true">Aa</span><span class="sg-pair__names">--ink on --paper-2</span></th><td>17.42:1</td><td>Pass, AAA</td><td>Text in quote cards and image wells</td></tr>
+            <tr><th scope="row"><span class="sg-pair" style="color:var(--mute);background:var(--paper)" aria-hidden="true">Aa</span><span class="sg-pair__names">--mute on --paper</span></th><td>6.80:1</td><td>Pass, AA 4.5:1</td><td>Labels and secondary text</td></tr>
+            <tr><th scope="row"><span class="sg-pair" style="color:var(--mute);background:var(--paper-2)" aria-hidden="true">Aa</span><span class="sg-pair__names">--mute on --paper-2</span></th><td>6.30:1</td><td>Pass, AA 4.5:1</td><td>Captions on grey</td></tr>
+            <tr><th scope="row"><span class="sg-pair" style="color:var(--blue);background:var(--paper)" aria-hidden="true">Aa</span><span class="sg-pair__names">--blue on --paper</span></th><td>4.68:1</td><td>Pass, AA 4.5:1</td><td>Link and button hover text, big numbers</td></tr>
+            <tr><th scope="row"><span class="sg-pair" style="color:var(--paper);background:var(--blue)" aria-hidden="true">Aa</span><span class="sg-pair__names">--paper on --blue</span></th><td>4.68:1</td><td>Pass, AA 4.5:1</td><td>Text on cobalt banners and hovered buttons</td></tr>
+            <tr><th scope="row"><span class="sg-pair" style="color:var(--paper);background:var(--ink)" aria-hidden="true">Aa</span><span class="sg-pair__names">--paper on --ink</span></th><td>18.80:1</td><td>Pass, AAA</td><td>Text on dark sections, primary buttons</td></tr>
+            <tr><th scope="row"><span class="sg-pair" style="color:var(--mute-dark);background:var(--ink)" aria-hidden="true">Aa</span><span class="sg-pair__names">--mute-dark on --ink</span></th><td>7.56:1</td><td>Pass, AAA</td><td>Secondary text on dark sections</td></tr>
+            <tr><th scope="row"><span class="sg-pair" style="color:var(--blue);background:var(--ink)" aria-hidden="true">Aa</span><span class="sg-pair__names">--blue on --ink</span></th><td>4.01:1</td><td>Pass for large text and non-text 3:1</td><td>Big type, borders, icons and focus ring on dark only</td></tr>
+            <tr><th scope="row"><span class="sg-pair" style="color:var(--blue);background:var(--paper)" aria-hidden="true">Aa</span><span class="sg-pair__names">--blue on --paper</span></th><td>4.68:1</td><td>Pass, non-text 3:1</td><td>Focus ring against the page</td></tr>
+            <tr><th scope="row"><span class="sg-pair" style="color:var(--blue);background:var(--paper-2)" aria-hidden="true">Aa</span><span class="sg-pair__names">--blue on --paper-2</span></th><td>4.34:1</td><td>Fails for small text, not used</td><td>Not used for small text (fails); fixed in the Work menu</td></tr>
+            <tr><th scope="row"><span class="sg-pair" style="color:var(--line);background:var(--paper)" aria-hidden="true">Aa</span><span class="sg-pair__names">--line on --paper</span></th><td>1.29:1</td><td>Decoration only</td><td>Dividers (decoration, no information)</td></tr>
+          </tbody>
+        </table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sg-sec" aria-labelledby="sg-type">
+      <div class="sec__grid">
+        <div class="sec__head"><div class="sec__no"><span class="num" aria-hidden="true">02</span><h2 class="h2" id="sg-type">Type</h2></div><p class="sec__take">Space Grotesk for reading, Geist Mono for labels, Geist Pixel for big numbers. Sizes scale with the screen.</p></div>
+        <div class="sec__body">
+        <ul class="sg-types">
+          <li class="sg-type"><span class="label sg-type__name">Display (page title, H1)</span><p class="display">Feifey Wang</p><p class="sg-type__spec">Space Grotesk 600, 44 to 88px, line height 1</p></li>
+          <li class="sg-type"><span class="label sg-type__name">H2 (section title)</span><p class="h2">Research</p><p class="sg-type__spec">Space Grotesk 600, 28 to 40px, line height 1.12</p></li>
+          <li class="sg-type"><span class="label sg-type__name">H3 (sub-heading)</span><p class="h3">Key findings</p><p class="sg-type__spec">Space Grotesk 600, 19 to 22px, line height 1.3</p></li>
+          <li class="sg-type"><span class="label sg-type__name">Lede (intro paragraph)</span><p class="lede">Interaction designer with a graphic design background.</p><p class="sg-type__spec">Space Grotesk 400, 18 to 21px, line height 1.5</p></li>
+          <li class="sg-type"><span class="label sg-type__name">Body</span><p class="">Connection that feels authentic by default: activity-based, low-pressure, clear expectations.</p><p class="sg-type__spec">Space Grotesk 400, 17px (16px on phones), line height 1.6</p></li>
+          <li class="sg-type"><span class="label sg-type__name">Small (captions, cards)</span><p class="small">The research plan and interview guide.</p><p class="sg-type__spec">Space Grotesk 400, 15px, line height 1.45</p></li>
+          <li class="sg-type"><span class="label sg-type__name">Label (nav, buttons, meta)</span><p class="label">Connected product, 2026</p><p class="sg-type__spec">Geist Mono 500, 13px, uppercase, 0.06em tracking</p></li>
+          <li class="sg-type"><span class="label sg-type__name">Pixel numbers (32px and up only)</span><p class="num sg-num">01 02 03</p><p class="sg-type__spec">Geist Pixel 400, 48 to 72px, tabular</p></li>
+        </ul>
+        <p class="small sg-note">Every page has one H1 and headings never skip a level. Headings are balanced across lines, and running text never leaves a single word alone on its last line.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sg-sec" aria-labelledby="sg-states">
+      <div class="sec__grid">
+        <div class="sec__head"><div class="sec__no"><span class="num" aria-hidden="true">03</span><h2 class="h2" id="sg-states">Buttons, links and chips</h2></div><p class="sec__take">Default, hover, focus and active for every control. Each one is at least 44px tall.</p></div>
+        <div class="sec__body">
+          <div class="sg-comp"><p class="h3">Primary button</p><ul class="sg-states"><li><span class="btn sg-default" aria-hidden="true">Watch the film</span><span class="sg-state"><b>Default</b>Ink fill, white label</span></li><li><span class="btn sg-hover" aria-hidden="true">Watch the film</span><span class="sg-state"><b>Hover</b>Cobalt fill, white label (4.68:1)</span></li><li><span class="btn sg-focus" aria-hidden="true">Watch the film</span><span class="sg-state"><b>Focus</b>3px cobalt ring, 3px gap</span></li><li><span class="btn sg-active" aria-hidden="true">Watch the film</span><span class="sg-state"><b>Active</b>Moves down 1px while pressed</span></li></ul></div>
+          <div class="sg-comp"><p class="h3">Ghost button</p><ul class="sg-states"><li><span class="btn btn--ghost sg-default" aria-hidden="true">Watch the film</span><span class="sg-state"><b>Default</b>Ink outline, ink label</span></li><li><span class="btn btn--ghost sg-hover" aria-hidden="true">Watch the film</span><span class="sg-state"><b>Hover</b>Fills with ink, white label</span></li><li><span class="btn btn--ghost sg-focus" aria-hidden="true">Watch the film</span><span class="sg-state"><b>Focus</b>3px cobalt ring, 3px gap</span></li><li><span class="btn btn--ghost sg-active" aria-hidden="true">Watch the film</span><span class="sg-state"><b>Active</b>Moves down 1px while pressed</span></li></ul></div>
+          <div class="sg-comp"><p class="h3">Text link</p><ul class="sg-states"><li><span class="textlink sg-default" aria-hidden="true">More about me</span><span class="sg-state"><b>Default</b>Ink, underlined</span></li><li><span class="textlink sg-hover" aria-hidden="true">More about me</span><span class="sg-state"><b>Hover</b>Turns cobalt, stays underlined</span></li><li><span class="textlink sg-focus" aria-hidden="true">More about me</span><span class="sg-state"><b>Focus</b>3px cobalt ring</span></li><li><span class="textlink sg-active" aria-hidden="true">More about me</span><span class="sg-state"><b>Active</b>Cobalt while pressed</span></li></ul></div>
+          <div class="sg-comp"><p class="h3">Chip (toggle button)</p><ul class="sg-states"><li><span class="chip sg-default" aria-hidden="true">Pause typing</span><span class="sg-state"><b>Default</b>Ink outline</span></li><li><span class="chip sg-hover" aria-hidden="true">Pause typing</span><span class="sg-state"><b>Hover</b>Fills with ink</span></li><li><span class="chip sg-focus" aria-hidden="true">Pause typing</span><span class="sg-state"><b>Focus</b>3px cobalt ring</span></li><li><span class="chip sg-pressed" aria-hidden="true">Pause typing</span><span class="sg-state"><b>Pressed (on)</b>Ink fill, aria-pressed="true"</span></li></ul></div>
+          <div class="sg-comp sg-comp--dark"><p class="h3">Button on a dark section</p><ul class="sg-states"><li><span class="btn sg-default" aria-hidden="true">Next project</span><span class="sg-state"><b>Default</b>White fill, ink label</span></li><li><span class="btn sg-hover" aria-hidden="true">Next project</span><span class="sg-state"><b>Hover</b>Cobalt fill, white label</span></li><li><span class="btn sg-focus" aria-hidden="true">Next project</span><span class="sg-state"><b>Focus</b>3px cobalt ring (4.01:1 on ink)</span></li><li><span class="btn sg-active" aria-hidden="true">Next project</span><span class="sg-state"><b>Active</b>Moves down 1px while pressed</span></li></ul></div>
+        <p class="small sg-note">The samples above are pictures of each state, so they are not focusable. The real controls are across the site: the Work menu and the toggles in the top bar, the fun fact chip on Home, and the footer game.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sg-sec" aria-labelledby="sg-space">
+      <div class="sec__grid">
+        <div class="sec__head"><div class="sec__no"><span class="num" aria-hidden="true">04</span><h2 class="h2" id="sg-space">Space and motion</h2></div><p class="sec__take">A&nbsp;4px base. Motion is short, and only runs when Motion is on.</p></div>
+        <div class="sec__body">
+        <ul class="sg-spaces"><li><span class="sg-space" style="width:var(--s1)" aria-hidden="true"></span><span class="label">s1 4</span></li> <li><span class="sg-space" style="width:var(--s2)" aria-hidden="true"></span><span class="label">s2 8</span></li> <li><span class="sg-space" style="width:var(--s3)" aria-hidden="true"></span><span class="label">s3 12</span></li> <li><span class="sg-space" style="width:var(--s4)" aria-hidden="true"></span><span class="label">s4 16</span></li> <li><span class="sg-space" style="width:var(--s5)" aria-hidden="true"></span><span class="label">s5 24</span></li> <li><span class="sg-space" style="width:var(--s6)" aria-hidden="true"></span><span class="label">s6 32</span></li> <li><span class="sg-space" style="width:var(--s7)" aria-hidden="true"></span><span class="label">s7 48</span></li> <li><span class="sg-space" style="width:var(--s8)" aria-hidden="true"></span><span class="label">s8 64</span></li> <li><span class="sg-space" style="width:var(--s9)" aria-hidden="true"></span><span class="label">s9 96</span></li> <li><span class="sg-space" style="width:var(--s10)" aria-hidden="true"></span><span class="label">s10 144</span></li></ul>
+        <dl class="sg-motion">
+          <div><dt class="label">Fast, 120ms</dt><dd>Colour changes on hover</dd></div>
+          <div><dt class="label">Mid, 220ms</dt><dd>Labels and menus fading in</dd></div>
+          <div><dt class="label">Slow, 420ms</dt><dd>Larger movements, eased out</dd></div>
+          <div><dt class="label">Reduce Motion</dt><dd>Respected by default. The Motion toggle in the top bar turns every animation on or off, and the choice is remembered.</dd></div>
+        </dl>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot" data-cursor="mail" aria-labelledby="h-foot">
+  <div class="wrap">
+    <h2 class="foot__title" id="h-foot" data-word="Design for good">Let's connect</h2>
+    <div class="foot__grid">
+      <div><p class="label" style="margin-bottom:var(--s2)">Find me</p>
+        <ul>
+          <li><a class="textlink" href="https://www.linkedin.com/in/feifeywang" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in new tab)</span></a></li>
+          <li><a class="textlink" href="https://github.com/Feifey" target="_blank" rel="noopener">GitHub<span class="sr"> (opens in new tab)</span></a></li>
+          <li><a class="textlink" href="assets/Feifey_Wang_Resume_Interaction.pdf" target="_blank" rel="noopener">Resume<span class="sr"> (PDF, opens in new tab)</span></a></li>
+        </ul>
+      </div>
+      <div><p class="label" style="margin-bottom:var(--s2)">Email me</p><p><a class="textlink" href="mailto:feifeywang@gmail.com" style="text-transform:none;letter-spacing:0;font-size:var(--fs-body)">feifeywang@gmail.com</a></p></div>
+      <p class="lede">Thank you for your interest, let's collaborate!</p>
+    </div>
+    <p class="foot__end"><small>Made with lots of bobas and sweets. © Feifey Wang</small><a class="textlink" href="styleguide.html">Style guide</a></p>
+  </div>
+</footer>
+</div>
+
+</body>
+</html>

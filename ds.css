@@ -270,7 +270,8 @@ details.more[open] summary::after{content:"-"}
 .foot__title{font-family:var(--pixel);font-size:clamp(56px,10vw,140px);line-height:.9;letter-spacing:0;color:var(--ink)}
 .foot__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--s6);margin-top:var(--s8)}
 .foot__grid ul{display:flex;flex-direction:column}
-.foot small{display:block;margin-top:var(--s7);color:var(--mute);font-size:var(--fs-small)}
+.foot__end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s5);margin-top:var(--s7)}
+.foot small{display:block;color:var(--mute);font-size:var(--fs-small)}
 
 /* pixel-in image reveal overlay (motion on only, created by pixel.js) */
 .px-wrap{position:relative;display:block}
@@ -577,7 +578,7 @@ p,li,dd,figcaption,blockquote,td,th,.lede,.prose,.proj__desc,.tile__desc{text-wr
 .navdd__menu li+li{border-top:1px solid var(--line)}
 .bar .navdd__menu a{display:flex;justify-content:flex-start;width:100%;padding:0 16px;white-space:normal}
 .bar .navdd__menu a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-.navdd__menu a:hover{background:var(--paper-2)}
+.bar .navdd__menu a:hover{background:var(--paper-2);color:var(--ink)}   /* cobalt on this grey is 4.34:1, too low for small text */
 @media (max-width:640px){.bar--top .nav>a,.bar .navdd__btn{padding:0 6px}.bar--top .nav{gap:var(--s1)}}
 
 /* recognition next to a case study's intro: the official badge as given, with a plain line of text beside it */
@@ -585,3 +586,50 @@ p,li,dd,figcaption,blockquote,td,th,.lede,.prose,.proj__desc,.tile__desc{text-wr
 .award img{width:88px;height:88px;flex:none}
 .award span{display:flex;flex-direction:column;gap:2px;font-size:var(--fs-small);line-height:1.4;color:var(--mute)}
 .award b{color:var(--ink);font-weight:600}
+
+/* =====================================================================
+   Style guide page: swatches, contrast table, type specimens, and each
+   control drawn in a fixed state (a picture of the state, not a live control)
+   ===================================================================== */
+.sg-sec .sec__body{gap:var(--s6)}
+.sg-note{color:var(--mute);max-width:44em}
+.sg-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--s5) var(--s4)}
+.sg-sw{display:flex;flex-direction:column;gap:2px}
+.sg-sw__chip{display:block;aspect-ratio:3/2;border:1px solid var(--line);margin-bottom:var(--s2)}
+.sg-sw__name{font-family:var(--mono);font-size:var(--fs-label);font-weight:500}
+.sg-sw__hex{font-family:var(--mono);font-size:var(--fs-label);color:var(--mute)}
+.sg-sw__use{font-size:var(--fs-small);line-height:1.45}
+.sg-tbl th[scope="row"]{display:flex;align-items:center;gap:var(--s3);width:auto}
+.sg-pair{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;font-weight:600;font-size:18px;border:1px solid var(--line)}
+.sg-pair__names{font-family:var(--mono);font-size:var(--fs-label);font-weight:500;white-space:nowrap}
+.sg-types{display:flex;flex-direction:column}
+.sg-type{display:flex;flex-direction:column;gap:var(--s2);padding-block:var(--s5);border-top:1px solid var(--line)}
+.sg-type__spec{font-family:var(--mono);font-size:var(--fs-label);color:var(--mute)}
+.sg-num{font-size:clamp(48px,5vw,72px);color:var(--blue)}
+.sg-comp{display:flex;flex-direction:column;gap:var(--s4);padding:var(--s5) 0;border-top:1px solid var(--line)}
+.sg-comp--dark{background:var(--ink);color:var(--on-dark);padding:var(--s5);border-top:0}
+.sg-states{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5) var(--s4)}
+@media (min-width:1360px){.sg-states{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sg-states .btn,.sg-states .chip,.sg-states .textlink{white-space:nowrap}
+.sg-states li{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3)}
+.sg-state{display:flex;flex-direction:column;font-size:var(--fs-small);line-height:1.4;color:var(--mute)}
+.sg-state b{color:var(--ink);font-weight:600}
+.sg-comp--dark .sg-state{color:var(--mute-dark)}
+.sg-comp--dark .sg-state b{color:var(--on-dark)}
+/* the fixed states */
+.btn.sg-hover{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.btn--ghost.sg-hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.sg-active{transform:translateY(1px)}
+.textlink.sg-hover,.textlink.sg-active{color:var(--blue)}
+.chip{display:inline-flex;align-items:center}
+.chip.sg-hover,.chip.sg-pressed{background:var(--ink);color:var(--paper)}
+.sg-focus{outline:3px solid var(--blue);outline-offset:3px}
+.sg-comp--dark .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.sg-comp--dark .btn.sg-hover{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.sg-spaces{display:flex;flex-direction:column;gap:var(--s3)}
+.sg-spaces li{display:flex;align-items:center;gap:var(--s4)}
+.sg-space{display:block;height:16px;background:var(--blue);flex:none}
+.sg-motion{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--s5)}
+.sg-motion div{display:flex;flex-direction:column;gap:var(--s2);padding-top:var(--s4);border-top:1px solid var(--line)}
+.sg-motion dd{font-size:var(--fs-small);line-height:1.5}
+code{font-family:var(--mono);font-size:.9em}
